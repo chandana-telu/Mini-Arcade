@@ -11,6 +11,11 @@ import memoryRoutes from "./routes/memoryRoutes.js";
 
 dotenv.config();
 
+const authRoutes = require("./routes/authRoutes");
+const tetrisRoutes = require("./routes/tetrisRoutes");
+const ticTacToeRoutes = require("./routes/ticTacToeRoutes");
+const memoryRoutes = require("./routes/memoryRoutes");
+
 const app = express();
 const PORT = process.env.PORT || 5000;
 
@@ -19,9 +24,8 @@ app.use(express.json());
 
 app.use("/api/auth", authRoutes);
 app.use("/api/tetris", tetrisRoutes);
-app.use("/api/highscores", numGuessRoute);
 // app.use("/api/tictactoe", ticTacToeRoutes);
-app.use("/api/memory", memoryRoutes);
+// app.use("/api/memory", memoryRoutes);
 
 app.get("/", (req, res) => {
   res.send("Mini Arcade Backend (with Number Guessing) is running!");
