@@ -26,6 +26,12 @@ function Home() {
       desc: "Play against a friend or test your skills!",
       gradient: "from-green-500 to-emerald-500",
     },
+    {
+      name: "🔢 Number Guess",
+      path: "/NumberGuess",
+      desc: "Guess the secret number before chances run out!",
+      gradient: "from-orange-500 to-yellow-500",
+    },
   ];
 
   return (

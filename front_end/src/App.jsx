@@ -3,6 +3,9 @@ import MemoryGame from "./pages/MemoryGame";
 import RockPaperScissors from "./pages/RockPaperScissors"
 import TicTacToe from "./pages/TicTacToe"
 import Tetris from "./tetris/Tetris"
+import GuessNumber from "./pages/GuessNumber"
+import Login from "./pages/Login"
+import Register from "./pages/Register";
 import Home from "./pages/Home"
 import "./App.css";
 import LandingPage from "./components/LandingPage";
@@ -17,6 +20,10 @@ function App() {
           <Route path="RockPaper" element={<RockPaperScissors />} />
           <Route path="TicTacToe" element={<TicTacToe />} />
           <Route path="Tetris" element={<Tetris />} />
+          <Route path="NumberGuess" element={<GuessNumber />} />
+          <Route path="Register" element={<Register />} />
+          <Route path="Login" element={<Login />} />
+
         </Routes>
       </div>
     </BrowserRouter>

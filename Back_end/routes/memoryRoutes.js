@@ -1,10 +1,9 @@
-const express = require("express");
-const { saveScore, getScores } = require("../controllers/memoryController");
-const auth = require("../middleware/authMiddleware");
+import express from "express";
+import { getMemoryScores, addMemoryScore } from "../controllers/memoryController.js";
 
 const router = express.Router();
 
-router.post("/score", auth, saveScore);
-router.get("/leaderboard", getScores);
+router.get("/", getMemoryScores);
+router.post("/", addMemoryScore);
 
-module.exports = router;
+export default router;
