@@ -1,11 +1,11 @@
-import memoryGameImg from './assets/pixel-racer.jpg';
-import ticTacToeImg from './assets/puzzle-mania.jpg';
-import rockPaperScissorsImg from './assets/space-shooter.jpg';
-import guessNumberImg from './assets/adventure-quest.jpg';
-import tetrisImg from './assets/adventure-quest.jpg';
-import snakeImg from './assets/adventure-quest.jpg';
-import userAvatar from './assets/user-avatar.png';
-import arcadeLogo from './assets/arcade-fusion-logo.png';
+import memoryGameImg from '../assets/memory-thumbnail.png';
+import ticTacToeImg from '../assets/tictactoe-thumbnail.png';
+import rockPaperScissorsImg from '../assets/RockPaperSciThumb.png';
+import guessNumberImg from '../assets/number-thumbnail.png';
+import tetrisImg from '../assets/tetris-thumbnail.png';
+import snakeImg from '../assets/Snake-thumbnail.png';
+import userAvatar from '../assets/user-avatar.png';
+import arcadeLogo from '../assets/logo.png';
 
 export default function LandingPage() {
   return (
@@ -13,7 +13,7 @@ export default function LandingPage() {
       <header className="bg-[#1a1a1a] py-4 px-8 flex justify-between items-center shadow-neon">
         <div className="flex items-center space-x-3">
           <img src={arcadeLogo} alt="Arcade Fusion Logo" className="h-8 w-8" />
-          <span className="text-xl font-bold">ARCADE FUSION</span>
+          <span className="text-xl font-bold">ARCADE PLANET</span>
         </div>
         <nav className="hidden md:flex space-x-8">
           <a href="#home" className="hover:text-purple-600 transition-colors">Home</a>

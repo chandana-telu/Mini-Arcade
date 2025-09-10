@@ -6,7 +6,7 @@ import Tetris from "./tetris/Tetris"
 import GuessNumber from "./pages/GuessNumber"
 import Login from "./pages/Login"
 import Register from "./pages/Register";
-import Home from "./pages/Home"
+// import Home from "./pages/Home"
 import "./App.css";
 import LandingPage from "./components/LandingPage";
 
