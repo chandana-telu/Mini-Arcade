@@ -1,4 +1,4 @@
-const MemoryScore = require("../models/MemoryScore");
+const MemoryScore = require("../model/MemoryScore");
 
 exports.saveScore = async (req, res) => {
   try {

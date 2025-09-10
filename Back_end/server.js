@@ -5,10 +5,14 @@ const cors = require("cors");
 
 dotenv.config();
 
+
+
 const authRoutes = require("./routes/authRoutes");
 const tetrisRoutes = require("./routes/tetrisRoutes");
 // const ticTacToeRoutes = require("./routes/ticTacToeRoutes");
 // const memoryRoutes = require("./routes/memoryRoutes");
+
+
 
 const app = express();
 app.use(cors());
@@ -25,7 +29,7 @@ app.get("/", (req, res) => {
 });
 
 // MongoDB connection
-mongoose.connect(process.env.DB_URL)
+mongoose.connect(`${process.env.DB_URL}${process.env.DB_NAME}`)
   .then(() => {
     console.log("✅ MongoDB connected");
     app.listen(process.env.PORT || 5002, () =>

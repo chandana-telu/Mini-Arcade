@@ -1,4 +1,4 @@
-const TicTacToeScore = require("../models/TicTacToeScore");
+const TicTacToeScore = require("../model/TicTacToeScore");
 
 exports.saveResult = async (req, res) => {
   try {
