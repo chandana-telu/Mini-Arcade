@@ -25,7 +25,7 @@ app.get("/", (req, res) => {
 });
 
 // MongoDB connection
-mongoose.connect(process.env.DB_URL, {dbName: process.env.DB_NAME})
+mongoose.connect(`${process.env.DB_URL}${process.env.DB_NAME}`)
   .then(() => {
     console.log("✅ MongoDB connected");
     app.listen(process.env.PORT || 5002, () =>
