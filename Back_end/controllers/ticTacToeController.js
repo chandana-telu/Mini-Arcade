@@ -10,9 +10,9 @@ exports.saveResult = async (req, res) => {
     });
 
     await newResult.save();
-    res.status(201).json({ message: "✅ Result saved", result: newResult });
+    res.status(201).json({ message: " Result saved", result: newResult });
   } catch (err) {
-    res.status(500).json({ message: "❌ Error saving result", error });
+    res.status(500).json({ message: " Error saving result", err });
   }
 };
 
@@ -23,6 +23,6 @@ exports.getResults = async (req, res) => {
       .limit(10);
     res.json(results);
   } catch (err) {
-    res.status(500).json({ message: "❌ Error fetching leaderboard", error });
+    res.status(500).json({ message: " Error fetching leaderboard", err });
   }
 };

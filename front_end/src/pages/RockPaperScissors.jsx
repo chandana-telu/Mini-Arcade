@@ -44,7 +44,7 @@ function Game() {
   // Countdown & auto-reset
   useEffect(() => {
     if (userChoice && computerChoice) {
-      setCountdown(6);
+      setCountdown(3);
       const interval = setInterval(() => {
         setCountdown(prev => prev - 1);
       }, 1000);
@@ -56,8 +56,8 @@ function Game() {
         setAnimate(false);
         setShake(false);
         setConfetti([]);
-        setCountdown(6);
-      }, 6000);
+        setCountdown(3);
+      }, 3000);
 
       return () => {
         clearInterval(interval);
