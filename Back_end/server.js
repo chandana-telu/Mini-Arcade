@@ -7,8 +7,8 @@ dotenv.config();
 
 const authRoutes = require("./routes/authRoutes");
 const tetrisRoutes = require("./routes/tetrisRoutes");
-// const ticTacToeRoutes = require("./routes/ticTacToeRoutes");
-// const memoryRoutes = require("./routes/memoryRoutes");
+const ticTacToeRoutes = require("./routes/ticTacToeRoutes");
+const memoryRoutes = require("./routes/memoryRoutes");
 
 const app = express();
 app.use(cors());
@@ -17,8 +17,8 @@ app.use(express.json());
 // Routes
 app.use("/api/auth", authRoutes);
 app.use("/api/tetris", tetrisRoutes);
-// app.use("/api/tictactoe", ticTacToeRoutes);
-// app.use("/api/memory", memoryRoutes);
+ app.use("/api/tictactoe", ticTacToeRoutes);
+app.use("/api/memory", memoryRoutes);
 
 app.get("/", (req, res) => {
   res.send("🎮 Mini Arcade Backend is running!");
