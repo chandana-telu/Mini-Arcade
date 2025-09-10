@@ -1,4 +1,5 @@
 import React, { useState, useEffect } from "react";
+import axios from "axios";
 import Helmet from "../assets/Memory_game_images/Helmet.png";
 import Potion from "../assets/Memory_game_images/Potion.png";
 import Ring from "../assets/Memory_game_images/Ring.png";
@@ -43,6 +44,7 @@ function MemoryGame() {
   const [choiceTwo, setChoiceTwo] = useState(null);
   const [disabled, setDisabled] = useState(false);
   const [gameWon, setGameWon] = useState(false);
+  const [playerName, setPlayerName] = useState("");
   const { width, height } = useWindowSize();
 
   const shuffleCards = () => {
@@ -96,46 +98,73 @@ function MemoryGame() {
     }
   }, [cards]);
 
+  const saveScore = async () => {
+    try {
+      const res = await axios.post("http://localhost:5000/api/memory", {
+        name: playerName.trim() || "Anonymous",
+        turns, // backend converts to score, DB stores only score
+      });
+
+      alert(`🎉 Score Saved! Your Score: ${res.data.score}`);
+    } catch (err) {
+      console.error(err);
+      alert("❌ Failed to save score");
+    }
+  };
+
+  const finalScore = Math.max(1000 - Math.max(turns - 15, 0) * 25, 0);
+
   return (
     <div className="min-h-screen w-full flex flex-col items-center bg-gradient-to-br from-purple-900 via-pink-900 to-black text-white p-4 relative overflow-hidden">
-      {/* Confetti */}
       {gameWon && (
-        <Confetti
-          width={width}
-          height={height}
-          numberOfPieces={150}
-          recycle={false}
-          gravity={0.3}
-          tweenDuration={6000}
-          initialVelocityX={{ min: -5, max: 5 }}
-          initialVelocityY={{ min: -10, max: -5 }}
-          colors={["#FBBF24", "#10B981", "#3B82F6", "#EC4899", "#F87171"]}
-        />
+        <Confetti width={width} height={height} numberOfPieces={150} recycle={false} />
       )}
 
-      {/* Title */}
-      <h1 className="mt-6 text-3xl sm:text-4xl md:text-5xl font-extrabold text-transparent bg-clip-text bg-gradient-to-r from-yellow-400 via-pink-500 to-red-500 drop-shadow-xl tracking-wide animate-bounce text-center">
-        🎮 Memory Game
-      </h1>
+      <h1 className="mt-6 text-3xl font-extrabold">🎮 Memory Game</h1>
 
-      {/* New Game Button */}
       <button
         onClick={shuffleCards}
-        className="mt-4 mb-4 px-6 py-2 sm:px-8 sm:py-3 text-lg sm:text-xl font-bold rounded-2xl shadow-2xl bg-gradient-to-r from-green-400 to-emerald-500 hover:from-green-500 hover:to-emerald-600 transform hover:scale-105 transition-all duration-300 animate-pulse"
+        className="mt-4 mb-4 px-6 py-2 font-bold rounded-2xl bg-green-500"
       >
         🔄 New Game
       </button>
 
-      {/* Victory Message */}
+      {/* ✅ Center Popup when game is won */}
       {gameWon && (
-        <div className="absolute top-1/4 text-xl sm:text-2xl md:text-3xl font-extrabold text-transparent bg-clip-text bg-gradient-to-r from-pink-400 via-yellow-300 to-green-400 animate-pulse drop-shadow-2xl text-center">
-          🎉 You Won! 🎉 <br />
-          Turns Taken: {turns}
+        <div className="fixed inset-0 flex items-center justify-center bg-black bg-opacity-70 z-50">
+          <div className="bg-white text-black p-6 rounded-2xl shadow-2xl text-center max-w-sm w-full">
+            <h2 className="text-2xl font-bold mb-4">🎉 You Won!</h2>
+            <p className="text-lg">Turns: {turns}</p>
+            <p className="text-lg font-semibold">Score: {finalScore}</p>
+
+            <input
+              type="text"
+              placeholder="Enter your name"
+              value={playerName}
+              onChange={(e) => setPlayerName(e.target.value)}
+              className="mt-4 px-3 py-2 w-full rounded border border-gray-400"
+            />
+
+            <div className="mt-4 flex justify-center gap-3">
+              <button
+                onClick={saveScore}
+                className="px-4 py-2 bg-blue-600 text-white rounded-lg"
+              >
+                Save Score
+              </button>
+              <button
+                onClick={shuffleCards}
+                className="px-4 py-2 bg-green-600 text-white rounded-lg"
+              >
+                Play Again
+              </button>
+            </div>
+          </div>
         </div>
       )}
 
-      {/* Game Grid */}
-      <div className="grid grid-cols-[repeat(auto-fit,minmax(80px,1fr))] sm:grid-cols-[repeat(auto-fit,minmax(100px,1fr))] gap-1 sm:gap-2 w-full max-w-6xl">
+      {/* Cards Grid */}
+      <div className="grid grid-cols-[repeat(auto-fit,minmax(80px,1fr))] gap-2 max-w-6xl">
         {cards.map((card) => {
           const flipped =
             card === choiceOne || card === choiceTwo || card.matched;
@@ -143,26 +172,21 @@ function MemoryGame() {
             <div
               key={card.id}
               onClick={() => handleChoice(card)}
-              className={`aspect-square cursor-pointer rounded-xl flex items-center justify-center shadow-lg transform transition-all duration-300 hover:scale-105 ${
-                flipped
-                  ? "bg-gradient-to-tr from-cyan-500 to-blue-600 ring-2 ring-cyan-400"
-                  : "bg-gradient-to-tr from-gray-700 to-gray-800 hover:shadow-cyan-500/50"
+              className={`aspect-square cursor-pointer rounded-xl ${
+                flipped ? "bg-blue-500" : "bg-gray-700"
               }`}
             >
               <img
                 src={flipped ? card.src : CardBack}
                 alt="card"
-                className="w-full h-full rounded-lg object-cover transition-transform duration-500 transform hover:scale-105"
+                className="w-full h-full rounded-lg object-cover"
               />
             </div>
           );
         })}
       </div>
 
-      {/* Turns Counter */}
-      <p className="mt-4 text-lg sm:text-xl md:text-2xl font-bold tracking-wide text-transparent bg-clip-text bg-gradient-to-r from-cyan-400 to-blue-500 drop-shadow-md animate-pulse">
-        Turns: {turns}
-      </p>
+      <p className="mt-4 text-lg">Turns: {turns}</p>
     </div>
   );
 }

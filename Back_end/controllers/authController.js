@@ -15,9 +15,9 @@ exports.register = async (req, res) => {
     const user = new User({ username, email, password: hashedPassword });
     await user.save();
 
-    res.status(201).json({ message: "✅ User registered successfully" });
+    res.status(201).json({ message: " User registered successfully" });
   } catch (error) {
-    res.status(500).json({ message: "❌ Server error", error });
+    res.status(500).json({ message: " Server error", error });
   }
 };
 
@@ -33,8 +33,8 @@ exports.login = async (req, res) => {
 
     const token = jwt.sign({ id: user._id }, SECRET_KEY, { expiresIn: "1h" });
 
-    res.json({ token, message: "✅ Login successful" });
+    res.json({ token, message: " Login successful" });
   } catch (error) {
-    res.status(500).json({ message: "❌ Server error", error });
+    res.status(500).json({ message: " Server error", error });
   }
 };

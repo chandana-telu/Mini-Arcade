@@ -12,7 +12,7 @@ exports.saveScore = async (req, res) => {
         await newScore.save()
         res.status(201).json({message:"Score Saved", score: newScore})
     } catch (err) {
-        res.status(500).json({ message: "Erroe saving score", error})
+        res.status(500).json({ message: "Erroe saving score", err})
     }
 }
 
@@ -25,6 +25,6 @@ exports.getScores = async (req, res) => {
 
         res.json(scores)
     } catch (err) {
-        res.status(500).json({message:"Error fetching leaderboard", error})
+        res.status(500).json({message:"Error fetching leaderboard", err})
     }
 }
