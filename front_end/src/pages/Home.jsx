@@ -21,6 +21,12 @@ function Home() {
       gradient: "from-green-500 to-emerald-500",
     },
     {
+      name: "Tetris",
+      path: "/Tetris",
+      desc: "Play against a friend or test your skills!",
+      gradient: "from-green-500 to-emerald-500",
+    },
+    {
       name: "🔢 Number Guess",
       path: "/NumberGuess",
       desc: "Guess the secret number before chances run out!",
