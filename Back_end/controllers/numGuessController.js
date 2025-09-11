@@ -1,7 +1,7 @@
-import HighScore from "../model/numGuessScore.js";
+const HighScore = require("../model/numGuessScore");
 
 // Get top 10 high scores
-export const getHighScores = async (req, res) => {
+const getHighScores = async (req, res) => {
   try {
     const scores = await HighScore.find().sort({ score: -1 }).limit(10);
     res.json(scores);
@@ -11,7 +11,7 @@ export const getHighScores = async (req, res) => {
 };
 
 // Add new high score
-export const addHighScore = async (req, res) => {
+const addHighScore = async (req, res) => {
   const { name, attemptsUsed } = req.body;
 
   if (!name || attemptsUsed === undefined) {
@@ -42,6 +42,7 @@ export const addHighScore = async (req, res) => {
 
     res.json({
       message: "Score saved successfully",
+      id: newScore._id,
       name,
       score,
       finishedAt: formattedDateTime
@@ -51,3 +52,5 @@ export const addHighScore = async (req, res) => {
     res.status(500).json({ error: "Server error" });
   }
 };
+
+module.exports = { getHighScores, addHighScore };

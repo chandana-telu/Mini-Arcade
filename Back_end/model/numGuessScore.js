@@ -1,13 +1,12 @@
-import mongoose from "mongoose";
+const mongoose = require("mongoose");
 
-const numGuessScoreSchema = new mongoose.Schema(
-  {
-    name: { type: String, required: true },
-    score: { type: Number, required: true },       // store calculated score
-    finishedAt: { type: Date, required: true },    // store game finish time
-  },
-  { _id: true } // enable _id, remove default timestamps
-);
+const highScoreSchema = new mongoose.Schema({
+  name: { type: String, required: true },
+  score: { type: Number, required: true },
+  finishedAt: { type: Date, required: true }
+});
 
-// "NumGuessScore" is the JS model name, "numGuessScores" is the MongoDB collection
-export default mongoose.model("NumGuessScore", numGuessScoreSchema, "numGuessScores");
+// Use existing model if it exists, otherwise create it
+const NumGuessScore = mongoose.models.NumGuessScore || mongoose.model("NumGuessScore", highScoreSchema, "numGuessScores");
+
+module.exports = NumGuessScore;

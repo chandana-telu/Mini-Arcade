@@ -7,6 +7,7 @@ import Login from "./pages/Login"
 import Register from "./pages/Register";
 import Home from "./pages/Home"
 import "./App.css";
+import Snake from "./pages/Snake";
 
 function App() {
   return (
@@ -20,6 +21,8 @@ function App() {
           <Route path="NumberGuess" element={<GuessNumber />} />
           <Route path="Register" element={<Register />} />
           <Route path="Login" element={<Login />} />
+          <Route path="Snake" element={<Snake />} />
+
 
         </Routes>
       </div>
