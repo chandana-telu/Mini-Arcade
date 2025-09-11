@@ -12,7 +12,7 @@ const getHighScores = async (req, res) => {
   }
 };
 
-// Add new high score
+// Add or update high score
 const addHighScore = async (req, res) => {
   const { attemptsUsed } = req.body;
 
@@ -21,36 +21,52 @@ const addHighScore = async (req, res) => {
   }
 
   const maxAttempts = 5;
-  const score = Math.max(100 - (attemptsUsed - 1) * 20, 0);
+  const newScore = Math.max(100 - (attemptsUsed - 1) * 20, 0);
 
   try {
-    const newScore = new HighScore({
-      username: req.user.username,   // ✅ from JWT
+    // Check if user already has a score for this game
+    let existingScore = await HighScore.findOne({
+      username: req.user.username,
       game: "NumberGuess",
-      attemptsUsed,
-      score,
     });
 
-    await newScore.save();
+    if (existingScore) {
+      // Update only if new score is higher
+      if (newScore > existingScore.score) {
+        existingScore.score = newScore;
+        existingScore.attemptsUsed = attemptsUsed;
+        existingScore.finishedAt = new Date();
+        await existingScore.save();
+      }
+      return res.json({
+        message: "Score updated successfully",
+        username: req.user.username,
+        score: existingScore.score,
+        attemptsUsed: existingScore.attemptsUsed,
+        finishedAt: existingScore.finishedAt,
+      });
+    }
 
-    res.json({
-      message: "Score saved successfully",
-      id: newScore._id,
+    // If user has no previous score, create a new one
+    const scoreDoc = new HighScore({
       username: req.user.username,
+      game: "NumberGuess",
       attemptsUsed,
-      score,
-      finishedAt: newScore.finishedAt.toLocaleString("en-GB", {
-        year: "numeric",
-        month: "2-digit",
-        day: "2-digit",
-        hour: "2-digit",
-        minute: "2-digit",
-        second: "2-digit",
-        hour12: false,
-      }),
+      score: newScore,
+    });
+
+    await scoreDoc.save();
+
+    return res.json({
+      message: "Score saved successfully",
+      username: req.user.username,
+      score: scoreDoc.score,
+      attemptsUsed: scoreDoc.attemptsUsed,
+      finishedAt: scoreDoc.finishedAt,
     });
 
   } catch (err) {
+    console.error(err);
     res.status(500).json({ error: "Server error" });
   }
 };

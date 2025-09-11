@@ -2,27 +2,30 @@ import React, { useState, useEffect, useRef } from "react";
 
 const Snake = () => {
   const canvasRef = useRef(null);
-  const [snake, setSnake] = useState([{ x: 9 * 20, y: 10 * 20 }]);
-  const [direction, setDirection] = useState({x : 0, y : 0})
+  const box = 20;
+  const canvasSize = 400;
+
+  const [snake, setSnake] = useState([{ x: 9 * box, y: 10 * box }]);
+  const [direction, setDirection] = useState(null);
   const [food, setFood] = useState({
-    x: Math.floor(Math.random() * 20) * 20,
-    y: Math.floor(Math.random() * 20) * 20,
+    x: Math.floor(Math.random() * (canvasSize / box)) * box,
+    y: Math.floor(Math.random() * (canvasSize / box)) * box,
   });
   const [score, setScore] = useState(0);
   const [highScore, setHighScore] = useState(
     parseInt(localStorage.getItem("snakeHighScore")) || 0
   );
 
-  const box = 20;
-  const canvasSize = 400;
+  const intervalRef = useRef(null);
+  const gameOverRef = useRef(false); // ✅ flag to prevent multiple alerts
 
   // Arrow key controls
   useEffect(() => {
-    const handleKeyDown = (event) => {
-      if (event.key === "ArrowLeft" && direction !== "RIGHT") setDirection("LEFT");
-      if (event.key === "ArrowUp" && direction !== "DOWN") setDirection("UP");
-      if (event.key === "ArrowRight" && direction !== "LEFT") setDirection("RIGHT");
-      if (event.key === "ArrowDown" && direction !== "UP") setDirection("DOWN");
+    const handleKeyDown = (e) => {
+      if (e.key === "ArrowLeft" && direction !== "RIGHT") setDirection("LEFT");
+      if (e.key === "ArrowRight" && direction !== "LEFT") setDirection("RIGHT");
+      if (e.key === "ArrowUp" && direction !== "DOWN") setDirection("UP");
+      if (e.key === "ArrowDown" && direction !== "UP") setDirection("DOWN");
     };
     window.addEventListener("keydown", handleKeyDown);
     return () => window.removeEventListener("keydown", handleKeyDown);
@@ -30,84 +33,94 @@ const Snake = () => {
 
   // Game loop
   useEffect(() => {
-    const context = canvasRef.current.getContext("2d");
-    const gameInterval = setInterval(() => {
-      draw(context);
+    const ctx = canvasRef.current.getContext("2d");
+
+    intervalRef.current = setInterval(() => {
+      setSnake((prevSnake) => {
+        if (!direction) return prevSnake;
+
+        let newHead = { ...prevSnake[0] };
+        if (direction === "LEFT") newHead.x -= box;
+        if (direction === "RIGHT") newHead.x += box;
+        if (direction === "UP") newHead.y -= box;
+        if (direction === "DOWN") newHead.y += box;
+
+        // Collision detection
+        if (
+          newHead.x < 0 ||
+          newHead.y < 0 ||
+          newHead.x >= canvasSize ||
+          newHead.y >= canvasSize ||
+          prevSnake.some((part) => part.x === newHead.x && part.y === newHead.y)
+        ) {
+          gameOver();
+          return prevSnake;
+        }
+
+        let newSnake = [newHead, ...prevSnake];
+
+        // Check if food eaten
+        if (newHead.x === food.x && newHead.y === food.y) {
+          setScore((prev) => prev + 1);
+          setFood({
+            x: Math.floor(Math.random() * (canvasSize / box)) * box,
+            y: Math.floor(Math.random() * (canvasSize / box)) * box,
+          });
+        } else {
+          newSnake.pop();
+        }
+
+        return newSnake;
+      });
     }, 150);
-    return () => clearInterval(gameInterval);
-  }, [snake, direction, food]);
 
-  const draw = (ctx) => {
-  ctx.fillStyle = "#0b0c10";
-  ctx.fillRect(0, 0, canvasSize, canvasSize);
+    return () => clearInterval(intervalRef.current);
+  }, [direction, food]);
 
-  snake.forEach((part, i) => {
-    ctx.fillStyle = i === 0 ? "#39FF14" : "#00FFE0";
-    ctx.shadowBlur = i === 0 ? 20 : 10;
-    ctx.shadowColor = i === 0 ? "#39FF14" : "#00FFE0";
-    ctx.fillRect(part.x, part.y, box, box);
-  });
-  ctx.shadowBlur = 0;
+  // Draw on canvas
+  useEffect(() => {
+    const ctx = canvasRef.current.getContext("2d");
 
-  ctx.fillStyle = "#FF073A";
-  ctx.shadowBlur = 25;
-  ctx.shadowColor = "#FF073A";
-  ctx.fillRect(food.x, food.y, box, box);
-  ctx.shadowBlur = 0;
+    // clear canvas
+    ctx.fillStyle = "#0b0c10";
+    ctx.fillRect(0, 0, canvasSize, canvasSize);
 
-  // Compute next head position
-  let snakeX = snake[0].x;
-  let snakeY = snake[0].y;
-
-  if (direction === "LEFT") snakeX -= box;
-  if (direction === "UP") snakeY -= box;
-  if (direction === "RIGHT") snakeX += box;
-  if (direction === "DOWN") snakeY += box;
-
-  const newHead = { x: snakeX, y: snakeY };
-
-  // **Check collision first**
-  if (
-    snakeX < 0 ||
-    snakeY < 0 ||
-    snakeX >= canvasSize ||
-    snakeY >= canvasSize ||
-    collision(newHead, snake)
-  ) {
-    gameOver();
-    return;
-  }
-
-  let newSnake = [...snake];
-
-  // Check if food eaten
-  if (snakeX === food.x && snakeY === food.y) {
-    setScore(score + 1);
-    setFood({
-      x: Math.floor(Math.random() * (canvasSize / box)) * box,
-      y: Math.floor(Math.random() * (canvasSize / box)) * box,
+    // draw snake
+    snake.forEach((part, i) => {
+      ctx.fillStyle = i === 0 ? "#39FF14" : "#00FFE0";
+      ctx.shadowBlur = i === 0 ? 20 : 10;
+      ctx.shadowColor = i === 0 ? "#39FF14" : "#00FFE0";
+      ctx.fillRect(part.x, part.y, box, box);
     });
-  } else {
-    newSnake.pop();
-  }
+    ctx.shadowBlur = 0;
 
-  newSnake.unshift(newHead);
-  setSnake(newSnake);
-};
-
-
-  const collision = (head, arr) =>
-    arr.some((part) => part.x === head.x && part.y === head.y);
+    // draw food
+    ctx.fillStyle = "#FF073A";
+    ctx.shadowBlur = 25;
+    ctx.shadowColor = "#FF073A";
+    ctx.fillRect(food.x, food.y, box, box);
+    ctx.shadowBlur = 0;
+  }, [snake, food]);
 
   const gameOver = () => {
+    if (gameOverRef.current) return; // ✅ prevent multiple alerts
+    gameOverRef.current = true;
+
+    clearInterval(intervalRef.current);
     alert(`💀 Game Over! Your Score: ${score}`);
     if (score > highScore) {
       localStorage.setItem("snakeHighScore", score);
       setHighScore(score);
     }
-    setSnake([{ x: 9 * 20, y: 10 * 20 }]);
-    setDirection("RIGHT");
+
+    setSnake([{ x: 9 * box, y: 10 * box }]);
+    setDirection(null);
     setScore(0);
+
+    // allow future game overs
+    setTimeout(() => {
+      gameOverRef.current = false;
+    }, 100);
   };
 
   return (
@@ -129,7 +142,7 @@ const Snake = () => {
       />
 
       <p className="mt-6 text-gray-300 text-lg animate-pulse">
-        Use Arrow Keys to Move the Snake
+        Press Arrow Keys to Start Moving
       </p>
     </div>
   );

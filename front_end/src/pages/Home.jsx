@@ -32,6 +32,13 @@ function Home() {
       desc: "Guess the secret number before chances run out!",
       gradient: "from-orange-500 to-yellow-500",
     },
+    {
+      name: "🐍 Neon Snake",
+      path: "/Snake",
+      desc: "Eat the food, grow your snake, and avoid collisions!",
+      gradient: "from-green-400 to-teal-500",
+    }
+
   ];
 
   return (
