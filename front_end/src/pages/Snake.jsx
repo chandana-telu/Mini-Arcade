@@ -3,7 +3,7 @@ import React, { useState, useEffect, useRef } from "react";
 const Snake = () => {
   const canvasRef = useRef(null);
   const [snake, setSnake] = useState([{ x: 9 * 20, y: 10 * 20 }]);
-  const [direction, setDirection] = useState("RIGHT");
+  const [direction, setDirection] = useState({x : 0, y : 0})
   const [food, setFood] = useState({
     x: Math.floor(Math.random() * 20) * 20,
     y: Math.floor(Math.random() * 20) * 20,
@@ -33,7 +33,7 @@ const Snake = () => {
     const context = canvasRef.current.getContext("2d");
     const gameInterval = setInterval(() => {
       draw(context);
-    }, 100);
+    }, 150);
     return () => clearInterval(gameInterval);
   }, [snake, direction, food]);
 

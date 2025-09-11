@@ -1,11 +1,14 @@
-import React, { useState } from "react";
+import React, { useState, useEffect } from "react";
 import axios from "axios";
 
 export default function GuessNumber() {
-  const maxAttempts = 5; // total attempts allowed
-  const [playerName, setPlayerName] = useState("");
-  const [nameEntered, setNameEntered] = useState(false);
-  const [secretNumber, setSecretNumber] = useState(0);
+  const maxAttempts = 5;
+
+  const [playerName, setPlayerName] = useState(localStorage.getItem("username") || "");
+  const [secretNumber, setSecretNumber] = useState(() => {
+    const name = localStorage.getItem("username");
+    return name ? Math.floor(Math.random() * 100) + 1 : 1;
+  });
   const [guess, setGuess] = useState("");
   const [message, setMessage] = useState("");
   const [attempts, setAttempts] = useState(maxAttempts);
@@ -14,29 +17,40 @@ export default function GuessNumber() {
   const [score, setScore] = useState(0);
   const [gameWon, setGameWon] = useState(false);
 
-  const startGame = () => {
-    if (!playerName.trim()) {
-      alert("Please enter your name!");
-      return;
+  useEffect(() => {
+    if (playerName) {
+      setSecretNumber(Math.floor(Math.random() * 100) + 1);
     }
-    setSecretNumber(Math.floor(Math.random() * 100) + 1);
-    setNameEntered(true);
-  };
+  }, [playerName]);
 
-  const saveScore = async (playerName, attemptsUsed) => {
+  // Save score to backend (optional)
+  const saveScore = async (attemptsUsed) => {
     try {
-      const res = await axios.post("http://localhost:5000/api/highscores", {
-        name: playerName,
-        attemptsUsed, // ✅ backend expects this
-        finishedAt: new Date(),
-      });
+      const token = localStorage.getItem("token");
+      if (!token) {
+        alert("❌ No token found! Please login first.");
+        return;
+      }
 
-      console.log("Saved:", res.data);
+      const res = await axios.post(
+        "http://localhost:5000/api/highscores",
+        {
+          name: playerName,
+          attemptsUsed,
+          finishedAt: new Date(),
+        },
+        {
+          headers: {
+            Authorization: `Bearer ${token}`,
+          },
+        }
+      );
+
       setScore(res.data.score);
       alert(`🎉 Score saved! Your Score: ${res.data.score}`);
     } catch (err) {
       console.error(err);
-      alert("❌ Failed to save score. Check backend.");
+      alert("❌ Failed to save score. Check backend or token.");
     }
   };
 
@@ -54,10 +68,8 @@ export default function GuessNumber() {
       setGameOver(true);
       setGameWon(true);
       setMessage("🎉 Correct! You win!");
-
-      // ✅ Calculate attempts used correctly
       const attemptsUsed = maxAttempts - attempts + 1;
-      saveScore(playerName, attemptsUsed);
+      saveScore(attemptsUsed);
     } else if (num < secretNumber) {
       setMessage("Too low!");
     } else {
@@ -89,27 +101,6 @@ export default function GuessNumber() {
     setGameWon(false);
     setScore(0);
   };
-
-  if (!nameEntered) {
-    return (
-      <div className="flex flex-col items-center justify-center min-h-screen bg-gray-100">
-        <h1 className="text-3xl font-bold mb-4">🎯 Welcome!</h1>
-        <input
-          type="text"
-          placeholder="Enter your name"
-          value={playerName}
-          onChange={(e) => setPlayerName(e.target.value)}
-          className="border px-3 py-2 rounded mb-3"
-        />
-        <button
-          onClick={startGame}
-          className="bg-blue-500 text-white px-4 py-2 rounded"
-        >
-          Start Game
-        </button>
-      </div>
-    );
-  }
 
   return (
     <div className="flex flex-col items-center justify-center min-h-screen bg-gray-100 p-4">
