@@ -1,9 +1,11 @@
-const mongoose = require('mongoose');
+import mongoose from "mongoose";
 
 const memoryScoreSchema = new mongoose.Schema({
   name: { type: String, required: true },
+  gameName: { type: String, default: "MemoryGame" },
+  turns: { type: Number, required: true },
   score: { type: Number, required: true },
-  finishedAt: { type: Date, default: Date.now }
+  dateTime: { type: Date, default: Date.now }
 });
 
-module.exports = mongoose.model('MemoryScore', memoryScoreSchema);
+export default mongoose.model("MemoryScore", memoryScoreSchema);

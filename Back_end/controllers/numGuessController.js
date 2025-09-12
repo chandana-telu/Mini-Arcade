@@ -1,18 +1,15 @@
 const HighScore = require("../model/numGuessScore");
 
-// Get top 10 high scores
 const getHighScores = async (req, res) => {
   try {
     const scores = await HighScore.find()
       .sort({ score: -1 })
-      .limit(10);
     res.json(scores);
   } catch (err) {
     res.status(500).json({ error: "Server error" });
   }
 };
 
-// Add or update high score
 const addHighScore = async (req, res) => {
   const { attemptsUsed } = req.body;
 
@@ -24,14 +21,13 @@ const addHighScore = async (req, res) => {
   const newScore = Math.max(100 - (attemptsUsed - 1) * 20, 0);
 
   try {
-    // Check if user already has a score for this game
+   
     let existingScore = await HighScore.findOne({
       username: req.user.username,
       game: "NumberGuess",
     });
 
     if (existingScore) {
-      // Update only if new score is higher
       if (newScore > existingScore.score) {
         existingScore.score = newScore;
         existingScore.attemptsUsed = attemptsUsed;
@@ -47,8 +43,7 @@ const addHighScore = async (req, res) => {
       });
     }
 
-    // If user has no previous score, create a new one
-    const scoreDoc = new HighScore({
+    const scoreDoc = new HighScore({  // creates new document
       username: req.user.username,
       game: "NumberGuess",
       attemptsUsed,

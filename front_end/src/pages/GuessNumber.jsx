@@ -23,7 +23,6 @@ export default function GuessNumber() {
     }
   }, [playerName]);
 
-  // Save score to backend (optional)
   const saveScore = async (attemptsUsed) => {
     try {
       const token = localStorage.getItem("token");
@@ -68,7 +67,7 @@ export default function GuessNumber() {
       setGameOver(true);
       setGameWon(true);
       setMessage("🎉 Correct! You win!");
-      const attemptsUsed = maxAttempts - attempts + 1;
+      const attemptsUsed = maxAttempts - (attempts - 1);
       saveScore(attemptsUsed);
     } else if (num < secretNumber) {
       setMessage("Too low!");

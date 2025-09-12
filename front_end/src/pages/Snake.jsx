@@ -87,9 +87,9 @@ const Snake = () => {
 
     // draw snake
     snake.forEach((part, i) => {
-      ctx.fillStyle = i === 0 ? "#39FF14" : "#00FFE0";
+      ctx.fillStyle = i === 0 ? "#39FF14" : "#39FF14";
       ctx.shadowBlur = i === 0 ? 20 : 10;
-      ctx.shadowColor = i === 0 ? "#39FF14" : "#00FFE0";
+      ctx.shadowColor = i === 0 ? "#39FF14" : "#39FF14";
       ctx.fillRect(part.x, part.y, box, box);
     });
     ctx.shadowBlur = 0;
@@ -103,7 +103,7 @@ const Snake = () => {
   }, [snake, food]);
 
   const gameOver = () => {
-    if (gameOverRef.current) return; // ✅ prevent multiple alerts
+    if (gameOverRef.current) return; 
     gameOverRef.current = true;
 
     clearInterval(intervalRef.current);
