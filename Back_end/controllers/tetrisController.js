@@ -1,35 +1,56 @@
 const TetrisScore = require("../model/tetrisScore");
-const api = require("../utils/generateToken")
 
+// ================= SAVE HIGHSCORE =================
 exports.saveScore = async (req, res) => {
   try {
     const { score } = req.body;
-    console.log("Received score:", score, "from user:", req.user.id);
+    const username = req.user.username; // username from JWT
 
+    console.log("Received score:", score, "from user:", username);
+
+    // Find if user already has a high score entry
+    let existingScore = await TetrisScore.findOne({ user: username });
+
+    if (existingScore) {
+      // If current score is greater, update it
+      if (score > existingScore.score) {
+        existingScore.score = score;
+        await existingScore.save();
+        console.log("High score updated successfully");
+      } else {
+        console.log("Score not higher than existing high score, no update");
+      }
+      // Return existing or updated score
+      return res.status(200).json({ message: "High score checked", score: existingScore });
+    }
+
+    // If no existing record, create a new one
     const newScore = new TetrisScore({
-      user: req.user.id,
+      user: username, // storing username as string
       score
     });
 
     await newScore.save();
-    console.log("Score saved successfully");
+    console.log("High score created successfully");
 
-    res.status(201).json({ message: "Score Saved", score: newScore });
+    return res.status(201).json({ message: "High score created", score: newScore });
+
   } catch (err) {
-    console.error("Error saving score:", err);
-    res.status(500).json({ message: "Error saving score", err });
+    console.error("Error saving high score:", err);
+    return res.status(500).json({ message: "Error saving high score", err });
   }
 };
 
+// ================= GET LEADERBOARD =================
 exports.getScores = async (req, res) => {
-    try {
-        const scores = await TetrisScore.find()
-            .populate('user', 'username')
-            .sort({ score: -1 })
-            .limit(10);
+  try {
+    const scores = await TetrisScore.find()
+      .sort({ score: -1 }) // Sort by descending score
+      .limit(10); // Top 10 scores
 
-        res.json(scores);
-    } catch (err) {
-        res.status(500).json({ message: "Error fetching leaderboard", err });
-    }
+    return res.status(200).json(scores);
+  } catch (err) {
+    console.error("Error fetching leaderboard:", err);
+    return res.status(500).json({ message: "Error fetching leaderboard", err });
+  }
 };

@@ -1,9 +1,9 @@
-import mongoose from "mongoose";
+const mongoose = require("mongoose");
 
 const tetrisSchema = new mongoose.Schema({
-  name: { type: mongoose.Schema.Types.ObjectId, required: true },
+  user: { type: String, required: true, unique:true },
   score: { type: Number, required: true },
 }, { timestamps: true });
 
-export default mongoose.model("TetrisScore", tetrisSchema);
+module.exports = mongoose.model("TetrisScore", tetrisSchema);
 // export default mongoose.model("TetrisScores", tetrisSchema, "tetrisScores");
