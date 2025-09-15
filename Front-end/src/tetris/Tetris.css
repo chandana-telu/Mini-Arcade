@@ -1,14 +1,9 @@
-* {
-  margin: 0;
-  padding: 0;
-  box-sizing: border-box;
-}
 
 .Tetris {
   font-family: sans-serif;
   text-align: center;
   color: #fff;
-  background-color: #406;
+  background-color: #0d0d2b;
   height: 100vh;
   padding: 20px;
 }

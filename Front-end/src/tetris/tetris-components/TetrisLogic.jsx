@@ -13,61 +13,76 @@ import { useEffect, useState } from "react";
 import api from "../../api/axios"; // Axios instance
 
 const TetrisLogic = ({ rows, columns, setGameOver }) => {
-  const [gameStats,setGameStats, addLinesCleared] = useGameStats();
+  const [gameStats, setGameStats, addLinesCleared] = useGameStats();
   const [player, setPlayer, resetPlayer] = usePlayer();
   const [board, setBoard] = useBoard({
     rows,
     columns,
     player,
     resetPlayer,
-    addLinesCleared
+    addLinesCleared,
   });
 
   const [highScore, setHighScore] = useState(0);
 
- // Fetch high score from backend
-useEffect(() => {
-  const fetchHighScore = async () => {
-    try {
-      const token = localStorage.getItem("token"); // Get JWT from localStorage
-      const res = await api.get("/tetris/highscore", {
-        headers: { Authorization: `Bearer ${token}` }
-      });
-      if (res.data.length > 0) {
-        setHighScore(res.data[0].score);
-        setGameStats((prev) => ({ ...prev, highScore: res.data[0].score }));
+  // Fetch high score from backend
+  useEffect(() => {
+    const fetchHighScore = async () => {
+      try {
+        const token = localStorage.getItem("token");
+        if (!token) {
+          console.warn("No token found, skipping high score fetch.");
+          return;
+        }
+
+        const res = await api.get("/tetris/highscore", {
+          headers: { Authorization: `Bearer ${token}` },
+        });
+
+        if (res.data.length > 0) {
+          const fetchedHighScore = res.data[0].score;
+          setHighScore(fetchedHighScore);
+          setGameStats((prev) => ({ ...prev, highscore: fetchedHighScore }));
+        }
+      } catch (err) {
+        console.error("Error fetching high score:", err);
       }
+    };
+    fetchHighScore();
+  }, []);
+
+  // Save score to backend
+  const saveScore = async (score) => {
+    try {
+      const token = localStorage.getItem("token");
+      if (!token) {
+        console.warn("No token found, cannot save score.");
+        return;
+      }
+
+      console.log("Saving score to backend:", score);
+      const res = await api.post(
+        "/tetris/score",
+        { score },
+        { headers: { Authorization: `Bearer ${token}` } }
+      );
+      console.log("Score saved response:", res.data);
+
+      // Update highscore locally
+      setGameStats((prev) => {
+        const updatedHighScore = Math.max(prev.highscore, score);
+        setHighScore(updatedHighScore); // also update separate state
+        return { ...prev, highscore: updatedHighScore };
+      });
     } catch (err) {
-      console.error("Error fetching high score:", err);
+      console.error("Error saving score:", err);
     }
   };
-  fetchHighScore();
-}, []);
-
-// Save score to backend
-const saveScore = async (score) => {
-  try {
-    const token = localStorage.getItem("token"); // Get JWT from localStorage
-    console.log("Saving score to backend:", score);
-    const res = await api.post("/tetris/score", { score }, {
-      headers: { Authorization: `Bearer ${token}` }
-    });
-    console.log("Score saved response:", res.data);
-    setGameStats((prev) => {
-      const updatedHighScore = Math.max(prev.highScore, score);
-      return { ...prev, highScore: updatedHighScore };
-    });
-  } catch (err) {
-    console.error("Error saving score:", err);
-  }
-};
-
-
 
   return (
     <div className="TetrisLogic">
       <Board board={board} />
-      <GameStats gameStats={gameStats} highScore={highScore} />
+      <GameStats gameStats={gameStats} />
       <Previews tetrominoes={player.tetrominoes} />
       <GameController
         board={board}

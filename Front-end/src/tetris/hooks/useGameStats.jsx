@@ -5,7 +5,7 @@ const buildGameStats = () => ({
   linesCompleted: 0,
   linesPerLevel: 10,
   points: 0,
-  highscore:0
+  highScore:0
 });
 
 export const useGameStats = () => {

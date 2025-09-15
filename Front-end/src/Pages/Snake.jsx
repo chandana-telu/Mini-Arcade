@@ -1,59 +1,161 @@
-import React from "react";
-import { Link } from "react-router-dom";
-import RpsImg from "../assets/RockPaperSciThumb.png";
+import React, { useState, useEffect, useRef } from "react";
+import axios from "axios";
 
-export default function RpsDesc() {
+const Snake = () => {
+  const canvasRef = useRef(null);
+  const box = 20;
+  const canvasSize = 400;
+
+  const [snake, setSnake] = useState([{ x: 9 * box, y: 10 * box }]);
+  const [direction, setDirection] = useState(null);
+  const [food, setFood] = useState({
+    x: Math.floor(Math.random() * (canvasSize / box)) * box,
+    y: Math.floor(Math.random() * (canvasSize / box)) * box,
+  });
+  const [score, setScore] = useState(0);
+
+  const intervalRef = useRef(null);
+  const gameOverRef = useRef(false);
+
+  // Player name from register/login page
+  const username = localStorage.getItem("username") || "Guest";
+
+  // Arrow key controls
+  useEffect(() => {
+    const handleKeyDown = (e) => {
+      if (e.key === "ArrowLeft" && direction !== "RIGHT") setDirection("LEFT");
+      if (e.key === "ArrowRight" && direction !== "LEFT") setDirection("RIGHT");
+      if (e.key === "ArrowUp" && direction !== "DOWN") setDirection("UP");
+      if (e.key === "ArrowDown" && direction !== "UP") setDirection("DOWN");
+    };
+    window.addEventListener("keydown", handleKeyDown);
+    return () => window.removeEventListener("keydown", handleKeyDown);
+  }, [direction]);
+
+  // Game loop
+  useEffect(() => {
+    intervalRef.current = setInterval(() => {
+      setSnake((prevSnake) => {
+        if (!direction) return prevSnake;
+
+        let newHead = { ...prevSnake[0] };
+        if (direction === "LEFT") newHead.x -= box;
+        if (direction === "RIGHT") newHead.x += box;
+        if (direction === "UP") newHead.y -= box;
+        if (direction === "DOWN") newHead.y += box;
+
+        if (
+          newHead.x < 0 ||
+          newHead.y < 0 ||
+          newHead.x >= canvasSize ||
+          newHead.y >= canvasSize ||
+          prevSnake.some((part) => part.x === newHead.x && part.y === newHead.y)
+        ) {
+          gameOver();
+          return prevSnake;
+        }
+
+        let newSnake = [newHead, ...prevSnake];
+
+        if (newHead.x === food.x && newHead.y === food.y) {
+          setScore((prev) => prev + 1);
+          setFood({
+            x: Math.floor(Math.random() * (canvasSize / box)) * box,
+            y: Math.floor(Math.random() * (canvasSize / box)) * box,
+          });
+        } else {
+          newSnake.pop();
+        }
+
+        return newSnake;
+      });
+    }, 150);
+
+    return () => clearInterval(intervalRef.current);
+  }, [direction, food]);
+
+  // Draw canvas
+  useEffect(() => {
+    const ctx = canvasRef.current.getContext("2d");
+
+    ctx.fillStyle = "#0b0c10";
+    ctx.fillRect(0, 0, canvasSize, canvasSize);
+
+    snake.forEach((part, i) => {
+      ctx.fillStyle = "#39FF14";
+      ctx.shadowBlur = i === 0 ? 20 : 10;
+      ctx.shadowColor = "#39FF14";
+      ctx.fillRect(part.x, part.y, box, box);
+    });
+    ctx.shadowBlur = 0;
+
+    ctx.fillStyle = "#FF073A";
+    ctx.shadowBlur = 25;
+    ctx.shadowColor = "#FF073A";
+    ctx.fillRect(food.x, food.y, box, box);
+    ctx.shadowBlur = 0;
+  }, [snake, food]);
+
+  const gameOver = async () => {
+    if (gameOverRef.current) return;
+    gameOverRef.current = true;
+
+    clearInterval(intervalRef.current);
+    alert(`💀 Game Over! Your Score: ${score}`);
+
+    // Send score to backend with JWT
+    try {
+      const token = localStorage.getItem("token"); // token from login
+      await axios.post(
+        "http://localhost:5000/api/snake",
+        { score }, // username is taken from JWT
+        { headers: 
+          { 
+          Authorization: `Bearer ${token}` 
+        } 
+      }
+      );
+    } catch (err) {
+      console.log(err);
+    }
+
+    setSnake([{ x: 9 * box, y: 10 * box }]);
+    setDirection(null);
+    setScore(0);
+
+    setTimeout(() => {
+      gameOverRef.current = false;
+    }, 150);
+  };
+
   return (
-    <div className="min-h-screen bg-black text-white px-6 py-12 font-sans relative">
-      <div className="absolute inset-0 bg-[radial-gradient(circle_at_center,rgba(8,102,255,0.2),transparent_70%)] z-0"></div>
-      <div className="absolute inset-0 bg-grid opacity-20"></div>
-      <div className="absolute inset-0 bg-gradient-to-r from-[#230933] via-[#430068] to-[#0866ff] animate-gradient mix-blend-overlay z-0"></div>
+    <div className="flex flex-col items-center justify-center min-h-screen bg-gradient-to-br from-black via-purple-900 to-pink-900 font-extrabold text-white">
+      <h1 className="text-6xl mb-4 animate-pulse text-transparent bg-clip-text bg-gradient-to-r from-green-400 via-blue-500 to-purple-600 drop-shadow-lg">
+        🐍 Neon Snake
+      </h1>
 
-      <div className="relative z-10 max-w-4xl mx-auto bg-white/10 backdrop-blur-lg border border-white/20 rounded-2xl shadow-lg p-6">
-        <img
-          src={RpsImg}
-          alt="Rock Paper Scissors"
-          className="w-full h-64 object-cover rounded-xl mb-6 border border-white/30 shadow-md"
-        />
-        <h1 className="text-4xl font-extrabold text-[#00d4ff] mb-4">Rock Paper Scissors</h1>
-        <p className="text-white/80 text-lg mb-6">
-          Challenge the computer in this quick-thinking game. Choose Rock, Paper, or Scissors and see if you can outwit the AI!
-        </p>
+      {/* Player name */}
+      <p className="text-2xl text-yellow-400 mb-2">
+        Player: {username}
+      </p>
 
-        <h2 className="text-2xl font-bold text-[#00d4ff] mb-3">How to Play</h2>
-        <ul className="list-disc list-inside text-white/70 space-y-2 mb-6">
-          <li>Select Rock, Paper, or Scissors.</li>
-          <li>The computer will make its move instantly.</li>
-          <li>Rock beats Scissors, Scissors beats Paper, and Paper beats Rock.</li>
-          <li>Win rounds to climb the leaderboard!</li>
-        </ul>
-
-        <div className="mt-10 flex justify-center">
-          <Link
-            to="/play/rock-paper-scissors"
-            className="px-6 py-3 rounded-2xl bg-gradient-to-r from-[#0866ff] to-[#00d4ff] hover:shadow-[0_0_20px_#00d4ff] text-white font-semibold transition"
-          >
-            ▶️ Play Now
-          </Link>
-        </div>
+      {/* Score panel */}
+      <div className="w-96 mb-4 p-4 bg-black bg-opacity-40 rounded-2xl shadow-lg border-2 border-purple-500">
+        <p className="text-2xl text-green-400 animate-pulse">Score: {score}</p>
       </div>
 
-      <style>{`
-        @keyframes gradientShift {
-          0% { background-position: 0% 50%; }
-          50% { background-position: 100% 50%; }
-          100% { background-position: 0% 50%; }
-        }
-        .animate-gradient {
-          background-size: 400% 400%;
-          animation: gradientShift 15s ease infinite;
-        }
-        .bg-grid {
-          background-image: linear-gradient(to right, #00d4ff 1px, transparent 1px),
-                            linear-gradient(to bottom, #00d4ff 1px, transparent 1px);
-          background-size: 40px 40px;
-        }
-      `}</style>
+      <canvas
+        ref={canvasRef}
+        width={canvasSize}
+        height={canvasSize}
+        className="border-4 border-cyan-400 rounded-xl shadow-[0_0_50px_#00fff7] bg-black"
+      />
+
+      <p className="mt-6 text-gray-300 text-lg animate-pulse">
+        Press Arrow Keys to Start Moving
+      </p>
     </div>
   );
-}
+};
+
+export default Snake;

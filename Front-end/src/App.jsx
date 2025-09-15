@@ -20,7 +20,7 @@ import TicTacToeDesc from "./Pages/TicTacToeDesc";
 import MemoryDesc from "./Pages/MemoryDesc";
 import NumberGuessDesc from "./Pages/NumberGuessDesc";
 import SnakeDesc from "./Pages/SnakeDesc";
-import RpsDesc from "./Pages/RPSDesc";
+import RPSDesc from "./Pages/RPSDesc";
 
 export default function App() {
   const userData = {
@@ -47,13 +47,13 @@ export default function App() {
         <Route path="/Main" element={<MainPage />} />
         
         {/* Actual game play routes */}
-        <Route path="/MemoryGame" element={<MemoryGame />} />
-        <Route path="/TicTacToe" element={<TicTacToe />} />
-        <Route path="/RockPaper" element={<RockPaper />} />
-        <Route path="/NumberGame" element={<NumberGuess />} />
+        <Route path="/memory-game" element={<MemoryGame />} />
+        <Route path="/tic-tac-toe" element={<TicTacToe />} />
+        <Route path="/rock-paper-scissors" element={<RockPaper />} />
+        <Route path="/guess-the-number" element={<NumberGuess />} />
         <Route path="/Games" element={<Games />} />
-        <Route path="/Snake" element={<Snake />} />
-        <Route path="/Tetris" element={<Tetris />} />
+        <Route path="/snake" element={<Snake />} />
+        <Route path="/tetris" element={<Tetris />} />
 
         {/* ✅ Description pages */}
         <Route path="/game/tetris" element={<TetrisDesc />} />
@@ -61,7 +61,7 @@ export default function App() {
         <Route path="/game/memory-game" element={<MemoryDesc />} />
         <Route path="/game/guess-the-number" element={<NumberGuessDesc />} />
         <Route path="/game/snake" element={<SnakeDesc />} />
-        <Route path="/game/rock-paper-scissors" element={<RpsDesc />} />
+        <Route path="/game/rock-paper-scissors" element={<RPSDesc />} />
 
         {/* User profile */}
         <Route path="/UserProfile" element={<UserProfile user={userData} />} />
