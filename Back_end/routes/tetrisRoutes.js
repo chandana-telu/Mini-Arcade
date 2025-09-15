@@ -6,6 +6,6 @@ const auth = require('../middleware/authMiddleware')
 const router = express.Router()
 
 router.post("/score", auth, saveScore)
-router.get('/leaderboard', getScores)
+router.get('/highscore',auth, getScores)
 
 module.exports = router

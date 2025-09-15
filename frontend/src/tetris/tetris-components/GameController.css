@@ -1,0 +1,31 @@
+.GameControllerWrapper {
+  position: relative;
+  text-align: center;
+}
+
+.GameController {
+  position: absolute;
+  top: -100em; /* Keep it out of view */
+}
+
+.GameControllerButtons {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+  margin-top: 20px;
+}
+
+.pause-button, .quit-button {
+  padding: 10px 20px;
+  font-size: 16px;
+  border: none;
+  border-radius: 8px;
+  background-color: #222;
+  color: #fff;
+  cursor: pointer;
+  transition: background-color 0.3s ease;
+}
+
+.pause-button:hover, .quit-button:hover {
+  background-color: #555;
+}

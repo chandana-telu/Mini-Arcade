@@ -1,10 +1,10 @@
-const express = require("express");
-const { saveResult, getResults } = require("../controllers/ticTacToeController");
-const auth = require("../middleware/authMiddleware");
+// const express = require("express");
+// const { saveResult, getResults } = require("../controllers/ticTacToeController");
+// const auth = require("../middleware/authMiddleware");
 
-const router = express.Router();
+// const router = express.Router();
 
-router.post("/result", auth, saveResult);
-router.get("/leaderboard", getResults);
+// router.post("/result", auth, saveResult);
+// router.get("/leaderboard", getResults);
 
-module.exports = router;
+// module.exports = router;

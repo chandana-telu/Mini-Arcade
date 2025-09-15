@@ -29,16 +29,16 @@ exports.register = async (req, res) => {
     // 5️⃣ Respond with success
     res.status(201).json({ message: "User registered successfully", username: user.username });
 
-  } catch (error) {
-    console.error(error);
+  } catch (err) {
+    console.error(err);
 
     // 6️⃣ Handle unexpected duplicate key errors
-    if (error.code === 11000) {
-      const field = Object.keys(error.keyValue)[0];
+    if (err.code === 11000) {
+      const field = Object.keys(err.keyValue)[0];
       return res.status(400).json({ message: `${field} already exists` });
     }
 
-    res.status(500).json({ message: "Server error", error });
+    res.status(500).json({ message: "Server error", err });
   }
 };
 
@@ -65,8 +65,8 @@ exports.login = async (req, res) => {
 
     res.json({ token, username: user.username, message: "Login successful" });
 
-  } catch (error) {
-    console.error(error);
-    res.status(500).json({ message: "Server error", error });
+  } catch (err) {
+    console.error(err);
+    res.status(500).json({ message: "Server error", err });
   }
 };
