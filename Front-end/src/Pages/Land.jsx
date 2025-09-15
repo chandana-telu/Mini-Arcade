@@ -67,7 +67,7 @@ const LandingPage = () => {
         </div>
 
         <div className="hidden md:flex space-x-8 text-lg font-semibold">
-          {["Home", "Games", "About"].map((link, idx) => (
+          {["Home", "Games"].map((link, idx) => (
             <button
               key={idx}
               onClick={goToLogin}

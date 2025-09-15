@@ -24,7 +24,7 @@ import RPSDesc from "./Pages/RPSDesc";
 
 export default function App() {
   const userData = {
-    name: "Balaram Reddy",
+    name: "User A@#",
     totalGames: 25,
     highestScores: [
       { name: "Memory Game", score: 1200 },

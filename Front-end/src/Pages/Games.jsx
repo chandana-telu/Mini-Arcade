@@ -23,11 +23,11 @@ export default function Game() {
     <div className="min-h-screen bg-[#0f0f0f] text-white font-sans">
       {/* Top Navigation */}
       <header className="flex justify-between items-center px-8 py-4 bg-[#1a1a1a] border-b border-white/10">
-        <h1 className="text-2xl font-bold text-[#00d4ff]">Mini Arcade</h1>
+        <h1 className="text-2xl font-bold text-[#00d4ff]">Arcade Planet</h1>
         <nav className="flex gap-6 text-white/80 font-medium">
           <button onClick={() => navigate("/Main")}>Home</button>
           {/* <button onClick={() => navigate("/games")}>Games</button> */}
-          <button onClick={() => navigate("/profile")}>Profile</button>
+          <button onClick={() => navigate("/UserProfile")}>Profile</button>
         </nav>
       </header>
 
