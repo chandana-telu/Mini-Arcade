@@ -16,7 +16,7 @@ export default function GuessNumber() {
   const [attempts, setAttempts] = useState(maxAttempts);
   const [gameOver, setGameOver] = useState(false);
   const [hint, setHint] = useState("");
-  const [score, setScore] = useState(0);
+  const [oldscore, setOldScore] = useState(0);
   const [gameWon, setGameWon] = useState(false);
 
   useEffect(() => {
@@ -47,8 +47,8 @@ export default function GuessNumber() {
         }
       );
 
-      setScore(res.data.score);
-      alert(`🎉 Score saved! Your Score: ${res.data.score}`);
+      setOldScore(res.data.score);
+      alert(`🎉 Score saved! Your High Score: ${res.data.score}`);
     } catch (err) {
       console.error(err);
       alert("❌ Failed to save score. Check backend or token.");
@@ -86,7 +86,7 @@ export default function GuessNumber() {
     if (attempts - 1 === 0 && num !== secretNumber) {
       setMessage(`❌ Game Over! The number was ${secretNumber}`);
       setGameOver(true);
-      setScore(0);
+      setOldScore(0);
     }
 
     setGuess("");
@@ -172,7 +172,7 @@ export default function GuessNumber() {
               >
                 🎉 You Won!
               </h2>
-              <p className="text-lg font-semibold">Score: {score}</p>
+              <p className="text-lg font-semibold">Score: {oldscore}</p>
               <div className="mt-4 flex justify-center gap-3">
                 <button
                   onClick={resetGame}

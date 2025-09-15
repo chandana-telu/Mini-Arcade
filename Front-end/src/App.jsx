@@ -47,13 +47,13 @@ export default function App() {
         <Route path="/Main" element={<MainPage />} />
         
         {/* Actual game play routes */}
-        <Route path="/memory-game" element={<MemoryGame />} />
-        <Route path="/tic-tac-toe" element={<TicTacToe />} />
-        <Route path="/rock-paper-scissors" element={<RockPaper />} />
-        <Route path="/guess-the-number" element={<NumberGuess />} />
+        <Route path="/MemoryGame" element={<MemoryGame />} />
+        <Route path="/TicTacToe" element={<TicTacToe />} />
+        <Route path="/RockPaper" element={<RockPaper />} />
+        <Route path="/NumberGame" element={<NumberGuess />} />
         <Route path="/Games" element={<Games />} />
-        <Route path="/snake" element={<Snake />} />
-        <Route path="/tetris" element={<Tetris />} />
+        <Route path="/Snake" element={<Snake />} />
+        <Route path="/Tetris" element={<Tetris />} />
 
         {/* ✅ Description pages */}
         <Route path="/game/tetris" element={<TetrisDesc />} />

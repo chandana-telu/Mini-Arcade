@@ -32,7 +32,7 @@ export default function RPSDesc() {
 
         <div className="mt-10 flex justify-center">
           <Link
-            to="/rock-paper-scissors"
+            to="/RockPaper"
             className="px-6 py-3 rounded-2xl bg-gradient-to-r from-[#0866ff] to-[#00d4ff] hover:shadow-[0_0_20px_#00d4ff] text-white font-semibold transition"
           >
             ▶️ Play Now

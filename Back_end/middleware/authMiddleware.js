@@ -1,28 +1,23 @@
 const jwt = require("jsonwebtoken");
 
-const SECRET_KEY = process.env.JWT_SECRET;
+const SECRET_KEY = process.env.JWT_SECRET || "mysecret";
 
-const authenticateToken = (req, res, next) => {
-  const authHeader = req.headers["authorization"];
-  console.log("Auth header:", authHeader); // ✅ log header
+const authMiddleware = (req, res, next) => {
+  const authHeader = req.headers.authorization;
 
-  const token = authHeader && authHeader.split(" ")[1];
-  console.log("Extracted token:", token); // ✅ log token
-
-  if (!token) {
-    return res.status(401).json({ message: "Access denied. No token provided." });
+  if (!authHeader || !authHeader.startsWith("Bearer ")) {
+    return res.status(401).json({ message: "No token, authorization denied" });
   }
+
+  const token = authHeader.split(" ")[1];
 
   try {
     const decoded = jwt.verify(token, SECRET_KEY);
-    console.log("Decoded token:", decoded); // ✅ log decoded info
-    req.user = decoded;
+    req.user = decoded; // 👈 now you can use req.user.username in controllers
     next();
   } catch (err) {
-    console.error("Token verification error:", err); // ✅ log error
-    return res.status(403).json({ message: "Invalid token." });
+    return res.status(401).json({ message: "Invalid token" });
   }
 };
 
-
-module.exports = authenticateToken;
+module.exports = authMiddleware;

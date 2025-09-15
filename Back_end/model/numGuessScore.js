@@ -5,6 +5,7 @@ const highScoreSchema = new mongoose.Schema({
   game: { type: String, required: true, default: "NumberGuess" },     
   attemptsUsed: { type: Number, required: true },
   score: { type: Number, required: true },
+  oldScores: { type: [Number], default: [] },
   finishedAt: { type: Date, default: Date.now }
 });
 

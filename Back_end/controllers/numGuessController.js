@@ -21,33 +21,46 @@ const addHighScore = async (req, res) => {
   const newScore = Math.max(100 - (attemptsUsed - 1) * 20, 0);
 
   try {
-   
     let existingScore = await HighScore.findOne({
       username: req.user.username,
       game: "NumberGuess",
     });
 
     if (existingScore) {
-      if (newScore > existingScore.score) {
-        existingScore.score = newScore;
-        existingScore.attemptsUsed = attemptsUsed;
-        existingScore.finishedAt = new Date();
-        await existingScore.save();
-      }
-      return res.json({
-        message: "Score updated successfully",
-        username: req.user.username,
-        score: existingScore.score,
-        attemptsUsed: existingScore.attemptsUsed,
-        finishedAt: existingScore.finishedAt,
-      });
-    }
+  // Always initialize oldScores if missing
+  existingScore.oldScores = existingScore.oldScores || [];
 
-    const scoreDoc = new HighScore({  // creates new document
+  // Always push the *new attempt* into oldScores
+  existingScore.oldScores.push(newScore);
+
+  // ✅ Only update best score if new score is greater
+  if (newScore > existingScore.score) {
+    existingScore.score = newScore;
+    existingScore.attemptsUsed = attemptsUsed;
+    existingScore.finishedAt = new Date();
+  }
+
+  await existingScore.save();
+
+  return res.json({
+    message: "Score updated successfully",  
+    username: req.user.username,
+    score: existingScore.score,        // best score only
+    newScore,
+    oldScores: existingScore.oldScores, // all attempts
+    attemptsUsed: existingScore.attemptsUsed,
+    finishedAt: existingScore.finishedAt,
+  });
+}
+
+
+    // Create new document if none exists
+    const scoreDoc = new HighScore({
       username: req.user.username,
       game: "NumberGuess",
       attemptsUsed,
       score: newScore,
+      oldScores: [], // start empty
     });
 
     await scoreDoc.save();
@@ -56,10 +69,11 @@ const addHighScore = async (req, res) => {
       message: "Score saved successfully",
       username: req.user.username,
       score: scoreDoc.score,
+      newScore,
+      oldScores: scoreDoc.oldScores,
       attemptsUsed: scoreDoc.attemptsUsed,
       finishedAt: scoreDoc.finishedAt,
     });
-
   } catch (err) {
     console.error(err);
     res.status(500).json({ error: "Server error" });

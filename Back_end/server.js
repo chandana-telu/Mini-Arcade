@@ -7,6 +7,7 @@ const authRoutes = require("./routes/authRoutes");
 const tetrisRoutes = require("./routes/tetrisRoutes");
 const numGuessRoutes = require("./routes/numGuessRoutes");
 const memoryRoutes = require("./routes/memoryRoutes");
+const snakeRoutes = require("./routes/snakeRoutes")
 
 
 dotenv.config();
@@ -24,6 +25,7 @@ app.use("/api/auth", authRoutes);
 app.use("/api/tetris", tetrisRoutes);
 app.use("/api/highscores", numGuessRoutes);
 app.use("/api/memory", memoryRoutes);
+app.use("/api/snake", snakeRoutes);
 
 
 app.get("/", (req, res) => {

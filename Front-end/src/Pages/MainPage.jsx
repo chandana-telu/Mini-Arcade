@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from "react";
-import { Link } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
 import { motion, useAnimation } from "framer-motion";
 import TetrisImg from "../assets/tetris-thumbnail.png";
 import TicTacToeImg from "../assets/tictactoe-thumbnail.png";
@@ -8,8 +8,11 @@ import NumGuessImg from "../assets/number-thumbnail.png";
 import SnakeImg from "../assets/snake-thumbnail.png";
 import RpsImg from "../assets/RockPaperSciThumb.png";
 import Logo from "../assets/logo.png";
+import { FaFacebookF, FaTwitter, FaInstagram } from "react-icons/fa";
 
 export default function MainPage() {
+  const navigate = useNavigate();
+
   const games = [
     { title: "Tetris", desc: "Stack the blocks, clear the lines!", img: TetrisImg },
     { title: "Tic Tac Toe", desc: "Outsmart, outplay, win the grid.", img: TicTacToeImg },
@@ -28,18 +31,18 @@ export default function MainPage() {
       while (true) {
         for (let i = 0; i < headingText.length; i++) {
           controls.start((index) =>
-            index === i ? { opacity: 1, y: 0, transition: { duration: 0.05 } } : {}
+            index === i ? { opacity: 1, y: 0, transition: { duration: 0.2 } } : {}
           );
-          await new Promise((res) => setTimeout(res, 50));
+          await new Promise((res) => setTimeout(res, 150));
         }
-        await new Promise((res) => setTimeout(res, 500));
+        await new Promise((res) => setTimeout(res, 800));
         for (let i = headingText.length - 1; i >= 0; i--) {
           controls.start((index) =>
-            index === i ? { opacity: 0, y: 20, transition: { duration: 0.05 } } : {}
+            index === i ? { opacity: 0, y: 20, transition: { duration: 0.2 } } : {}
           );
-          await new Promise((res) => setTimeout(res, 50));
+          await new Promise((res) => setTimeout(res, 150));
         }
-        await new Promise((res) => setTimeout(res, 300));
+        await new Promise((res) => setTimeout(res, 800));
       }
     };
     animateHeading();
@@ -62,6 +65,12 @@ export default function MainPage() {
     visibleGames.push(...games.slice(0, visibleCount - visibleGames.length));
   }
 
+  // Logout function
+  const handleLogout = () => {
+    localStorage.removeItem("token"); // remove JWT or auth token
+    navigate("/login"); // redirect to login page
+  };
+
   return (
     <div className="relative flex flex-col min-h-screen overflow-hidden bg-black text-white font-sans">
       <div className="absolute inset-0 bg-[radial-gradient(circle_at_center,rgba(8,102,255,0.2),transparent_70%)] z-0"></div>
@@ -77,7 +86,14 @@ export default function MainPage() {
           <li><Link to="/Main" className="text-white/80 hover:text-[#00d4ff] transition">Home</Link></li>
           <li><Link to="/Games" className="text-white/80 hover:text-[#00d4ff] transition">Games</Link></li>
           <li><Link to="/UserProfile" className="text-white/80 hover:text-[#00d4ff] transition">Profile</Link></li>
-          <li><Link to="/settings" className="text-white/80 hover:text-[#00d4ff] transition">Settings</Link></li>
+          <li>
+            <button
+              onClick={handleLogout}
+              className="text-white/80 hover:text-[#00d4ff] transition font-semibold"
+            >
+              Log Out
+            </button>
+          </li>
         </ul>
       </nav>
 
@@ -184,16 +200,22 @@ export default function MainPage() {
               <li><Link to="/" className="hover:text-[#00d4ff]">Home</Link></li>
               <li><Link to="/games" className="hover:text-[#00d4ff]">Games</Link></li>
               <li><Link to="/UserProfile" className="hover:text-[#00d4ff]">Profile</Link></li>
-              <li><Link to="/settings" className="hover:text-[#00d4ff]">Settings</Link></li>
+              {/* <li><Link to="/settings" className="hover:text-[#00d4ff]">Settings</Link></li> */}
             </ul>
           </div>
           <div>
             <h4 className="text-xl font-semibold mb-3 text-[#00d4ff]">Follow Us</h4>
             <div className="flex justify-center md:justify-start gap-6 text-2xl">
-              <a href="#" className="hover:text-[#00d4ff] transition-all" aria-label="Facebook">📘</a>
-              <a href="#" className="hover:text-[#00d4ff] transition-all" aria-label="Twitter">🐦</a>
-              <a href="#" className="hover:text-[#00d4ff] transition-all" aria-label="Instagram">📸</a>
-            </div>
+      <a href="https://www.facebook.com/" target="_blank" rel="noopener noreferrer" className="hover:text-[#00d4ff] transition-all" aria-label="Facebook">
+        <FaFacebookF />
+      </a>
+      <a href="https://twitter.com/" target="_blank" rel="noopener noreferrer" className="hover:text-[#00d4ff] transition-all" aria-label="Twitter">
+        <FaTwitter />
+      </a>
+      <a href="https://www.instagram.com/" target="_blank" rel="noopener noreferrer" className="hover:text-[#00d4ff] transition-all" aria-label="Instagram">
+        <FaInstagram />
+      </a>
+    </div>
           </div>
         </div>
         <div className="text-center text-white/60 text-xs mt-8">© {new Date().getFullYear()} Arcade Planet. All rights reserved.</div>

@@ -25,21 +25,21 @@ const LandingPage = () => {
         for (let i = 0; i < headingText.length; i++) {
           controls.start((index) =>
             index === i
-              ? { opacity: 1, x: 0, transition: { duration: 0.05 } }
+              ? { opacity: 1, x: 0, transition: { duration: 0.2 } }
               : {}
           );
-          await new Promise((res) => setTimeout(res, 50));
+          await new Promise((res) => setTimeout(res, 150));
         }
-        await new Promise((res) => setTimeout(res, 500));
+        await new Promise((res) => setTimeout(res, 800));
         for (let i = headingText.length - 1; i >= 0; i--) {
           controls.start((index) =>
             index === i
-              ? { opacity: 0, x: 20, transition: { duration: 0.05 } }
+              ? { opacity: 0, x: 20, transition: { duration: 0.2 } }
               : {}
           );
-          await new Promise((res) => setTimeout(res, 50));
+          await new Promise((res) => setTimeout(res, 150));
         }
-        await new Promise((res) => setTimeout(res, 300));
+        await new Promise((res) => setTimeout(res, 800));
       }
     };
 

@@ -96,11 +96,11 @@ export default function Login() {
             </p>
           )}
 
-          <div className="flex items-center justify-between text-white text-sm">
+          {/* <div className="flex items-center justify-between text-white text-sm">
             <a href="#" className="hover:text-[#00d4ff] underline">
               Forgot Password?
             </a>
-          </div>
+          </div> */}
 
           <button
             type="submit"

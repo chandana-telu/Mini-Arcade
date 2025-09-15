@@ -25,8 +25,8 @@ export default function Game() {
       <header className="flex justify-between items-center px-8 py-4 bg-[#1a1a1a] border-b border-white/10">
         <h1 className="text-2xl font-bold text-[#00d4ff]">Mini Arcade</h1>
         <nav className="flex gap-6 text-white/80 font-medium">
-          <button onClick={() => navigate("/")}>Home</button>
-          <button onClick={() => navigate("/games")}>Games</button>
+          <button onClick={() => navigate("/Main")}>Home</button>
+          {/* <button onClick={() => navigate("/games")}>Games</button> */}
           <button onClick={() => navigate("/profile")}>Profile</button>
         </nav>
       </header>

@@ -35,7 +35,7 @@ export default function Register() {
         localStorage.setItem("username", res.data.username);
       }
 
-      setTimeout(() => navigate("/Main"), 1000);
+      setTimeout(() => navigate("/Login"), 1000);
     } catch (err) {
       const errorMsg = err.response?.data?.message || "Error registering";
       setMessage(errorMsg);

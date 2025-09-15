@@ -1,5 +1,4 @@
 import React, { useState, useEffect } from "react";
-import { useNavigate } from "react-router-dom"; // <-- import useNavigate
 import axios from "axios";
 import Helmet from "../assets/Memory_game_images/Helmet.png";
 import Potion from "../assets/Memory_game_images/Potion.png";
@@ -16,7 +15,7 @@ import Gem from "../assets/Memory_game_images/gem.png";
 import Map from "../assets/Memory_game_images/Map.png";
 import Coin from "../assets/Memory_game_images/Coin.png";
 import Treasure from "../assets/Memory_game_images/Treasure.jpg";
-import CardBack from "../assets/Memory_game_images/card-back.png"; 
+import CardBack from "../assets/Memory_game_images/card-back.jpeg"; 
 import Confetti from "react-confetti";
 import { useWindowSize } from "react-use";
 
@@ -39,7 +38,6 @@ const cardImages = [
 ];
 
 function MemoryGame() {
-  const navigate = useNavigate(); 
   const [cards, setCards] = useState([]);
   const [turns, setTurns] = useState(0);
   const [choiceOne, setChoiceOne] = useState(null);
@@ -48,6 +46,9 @@ function MemoryGame() {
   const [gameWon, setGameWon] = useState(false);
   const [playerName] = useState(localStorage.getItem("username") || "Guest");
   const { width, height } = useWindowSize();
+
+  // Calculate score based on turns
+  const finalScore = Math.max(1000 - Math.max(turns - 15, 0) * 25, 0);
 
   const shuffleCards = () => {
     const shuffled = [...cardImages, ...cardImages]
@@ -100,46 +101,27 @@ function MemoryGame() {
     }
   }, [cards]);
 
-  const finalScore = Math.max(1000 - Math.max(turns - 15, 0) * 25, 0);
-
   const saveScore = async () => {
     try {
-      const res = await axios.post("http://localhost:5000/api/memory", {
-        name: playerName,
-        gameName: "MemoryGame",
-        turns,
-        score: finalScore,
-        dateTime: new Date().toISOString(),
-      });
+      const res = await axios.post(
+        "http://localhost:5000/api/memory",
+        { turns }, // only send turns
+        {
+          headers: {
+            Authorization: `Bearer ${localStorage.getItem("token")}`,
+          },
+        }
+      );
 
-      alert(`🎉 Score Saved! Your Score: ${res.data.score}`);
+      alert(`🎉 ${res.data.message} | Your Score: ${finalScore}`);
     } catch (err) {
-      console.error(err);
+      console.error("❌ Error saving score:", err);
       alert("❌ Failed to save score");
     }
   };
 
   return (
     <div className="min-h-screen w-full flex flex-col items-center bg-gradient-to-br from-purple-900 via-pink-900 to-black text-white p-4 relative overflow-hidden">
-      
-<button
-  onClick={() => navigate("/Games")}
-  className="
-    absolute top-4 left-4
-    px-5 py-2.5
-    font-semibold text-white
-    rounded-full
-    bg-gradient-to-r from-purple-500 via-pink-500 to-indigo-500
-    shadow-lg shadow-purple-400/50
-    transform transition duration-300 ease-in-out
-    hover:scale-110 hover:shadow-xl hover:from-pink-500 hover:via-purple-500 hover:to-indigo-600
-    focus:outline-none focus:ring-2 focus:ring-purple-300
-  "
->
-  🔙 Back
-</button>
-
-
       {gameWon && (
         <Confetti width={width} height={height} numberOfPieces={150} recycle={false} />
       )}
