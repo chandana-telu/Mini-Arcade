@@ -16,7 +16,7 @@ import Gem from "../assets/Memory_game_images/gem.png";
 import Map from "../assets/Memory_game_images/Map.png";
 import Coin from "../assets/Memory_game_images/Coin.png";
 import Treasure from "../assets/Memory_game_images/Treasure.jpg";
-import CardBack from "../assets/Memory_game_images/card-back.jpeg";
+import CardBack from "../assets/Memory_game_images/card-back.png"; 
 import Confetti from "react-confetti";
 import { useWindowSize } from "react-use";
 
@@ -46,7 +46,7 @@ function MemoryGame() {
   const [choiceTwo, setChoiceTwo] = useState(null);
   const [disabled, setDisabled] = useState(false);
   const [gameWon, setGameWon] = useState(false);
-  const [playerName, setPlayerName] = useState("");
+  const [playerName] = useState(localStorage.getItem("username") || "Guest");
   const { width, height } = useWindowSize();
 
   const shuffleCards = () => {
@@ -100,11 +100,16 @@ function MemoryGame() {
     }
   }, [cards]);
 
+  const finalScore = Math.max(1000 - Math.max(turns - 15, 0) * 25, 0);
+
   const saveScore = async () => {
     try {
       const res = await axios.post("http://localhost:5000/api/memory", {
-        name: playerName.trim() || "Anonymous",
-        turns, 
+        name: playerName,
+        gameName: "MemoryGame",
+        turns,
+        score: finalScore,
+        dateTime: new Date().toISOString(),
       });
 
       alert(`🎉 Score Saved! Your Score: ${res.data.score}`);
@@ -113,8 +118,6 @@ function MemoryGame() {
       alert("❌ Failed to save score");
     }
   };
-
-  const finalScore = Math.max(1000 - Math.max(turns - 15, 0) * 25, 0);
 
   return (
     <div className="min-h-screen w-full flex flex-col items-center bg-gradient-to-br from-purple-900 via-pink-900 to-black text-white p-4 relative overflow-hidden">
@@ -142,6 +145,7 @@ function MemoryGame() {
       )}
 
       <h1 className="mt-6 text-3xl font-extrabold">🎮 Memory Game</h1>
+      <p className="mt-2 text-lg">Player: {playerName}</p>
 
       <button
         onClick={shuffleCards}
@@ -156,14 +160,6 @@ function MemoryGame() {
             <h2 className="text-2xl font-bold mb-4">🎉 You Won!</h2>
             <p className="text-lg">Turns: {turns}</p>
             <p className="text-lg font-semibold">Score: {finalScore}</p>
-
-            <input
-              type="text"
-              placeholder="Enter your name"
-              value={playerName}
-              onChange={(e) => setPlayerName(e.target.value)}
-              className="mt-4 px-3 py-2 w-full rounded border border-gray-400"
-            />
 
             <div className="mt-4 flex justify-center gap-3">
               <button
