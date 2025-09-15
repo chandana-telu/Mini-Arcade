@@ -10,7 +10,7 @@ import { useGameStats } from "../hooks/useGameStats";
 import { usePlayer } from "../hooks/usePlayer";
 
 import { useEffect, useState } from "react";
-import api from "../../api/axios"; // Axios instance with interceptor
+import api from "../../api/axios"; // Axios instance
 
 const TetrisLogic = ({ rows, columns, setGameOver }) => {
   const [gameStats, setGameStats, addLinesCleared] = useGameStats();
@@ -25,65 +25,63 @@ const TetrisLogic = ({ rows, columns, setGameOver }) => {
 
   const [highScore, setHighScore] = useState(0);
 
-  // ---------------- FETCH HIGH SCORE ----------------
+  // Fetch high score from backend
   useEffect(() => {
     const fetchHighScore = async () => {
-      const token = localStorage.getItem("token");
-      if (!token) {
-        console.warn("No token found, skipping high score fetch.");
-        return;
-      }
-
       try {
-        const res = await api.get("/tetris/highscore"); // token auto-added via interceptor
+        const token = localStorage.getItem("token");
+        const username = localStorage.getItem("username");
+        if (!token || !username) {
+          console.warn("No token or username found, skipping high score fetch.");
+          return;
+        }
+
+        const res = await api.get("/tetris/highscore", {
+          headers: { Authorization: `Bearer ${token}` },
+        });
+
         if (res.data.length > 0) {
-          const fetchedHighScore = res.data[0].score;
-          setHighScore(fetchedHighScore);
-          setGameStats(prev => ({ ...prev, highscore: fetchedHighScore }));
+          const userScore = res.data.find((s) => s.username === username);
+          if (userScore) {
+            setHighScore(userScore.score);
+            setGameStats((prev) => ({ ...prev, highscore: userScore.score }));
+          }
         }
       } catch (err) {
         console.error("Error fetching high score:", err);
-        if (err.response?.status === 401) {
-          alert("Session expired. Please login again.");
-          localStorage.removeItem("token");
-          window.location.href = "/login";
-        }
       }
     };
-
     fetchHighScore();
   }, []);
 
-  // ---------------- SAVE SCORE ----------------
+  // Save score to backend
   const saveScore = async (score) => {
-    const token = localStorage.getItem("token");
-    if (!token) {
-      console.warn("No token found, cannot save score.");
-      alert("You must be logged in to save your score!");
-      return;
-    }
-
     try {
-      console.log("Saving score to backend:", score);
-      const res = await api.post("/tetris/score", { score }); // token auto-added
+      const token = localStorage.getItem("token");
+      const username = localStorage.getItem("username");
+      if (!token || !username) {
+        console.warn("No token or username found, cannot save score.");
+        return;
+      }
+
+      console.log("Saving score to backend:", score, "for user:", username);
+
+      const res = await api.post(
+        "/tetris/score",
+        { score },
+        { headers: { Authorization: `Bearer ${token}` } }
+      );
+
       console.log("Score saved response:", res.data);
 
-      // Update local highscore
-      setGameStats(prev => {
+      // Update highscore locally if new score is higher
+      setGameStats((prev) => {
         const updatedHighScore = Math.max(prev.highscore, score);
         setHighScore(updatedHighScore);
         return { ...prev, highscore: updatedHighScore };
       });
-
     } catch (err) {
       console.error("Error saving score:", err);
-      if (err.response?.status === 401) {
-        alert("Session expired. Please login again.");
-        localStorage.removeItem("token");
-        window.location.href = "/login";
-      } else {
-        alert("Error saving score. Try again later.");
-      }
     }
   };
 
