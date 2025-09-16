@@ -1,18 +1,16 @@
-import MemoryScore from "../model/MemoryScore.js";
+const MemoryScore = require("../model/MemoryScore.js");
 
-export const getMemoryScores = async (req, res) => { 
-try { 
-  const scores = await MemoryScore.find().sort({ score: -1 });
-  res.json(scores);
- } catch (err) { 
-  console.error("Error fetching scores:", err); 
-  res.status(500).json({ error: "Server error while fetching scores" }); 
-} 
+const getMemoryScores = async (req, res) => { 
+  try { 
+    const scores = await MemoryScore.find().sort({ score: -1 });
+    res.json(scores);
+  } catch (err) { 
+    console.error("Error fetching scores:", err); 
+    res.status(500).json({ error: "Server error while fetching scores" }); 
+  } 
 };
 
-
-
-export const addMemoryScore = async (req, res) => {
+const addMemoryScore = async (req, res) => {
   try {
     const { turns } = req.body;
 
@@ -29,7 +27,7 @@ export const addMemoryScore = async (req, res) => {
 
     // 🔍 Check if user already has a score
     let existingScore = await MemoryScore.findOne({
-      name: req.user.username, // from auth middleware
+      username: req.user.username, // from auth middleware
       gameName: "MemoryGame",
     });
 
@@ -51,7 +49,7 @@ export const addMemoryScore = async (req, res) => {
 
       return res.json({
         message: "Score updated successfully",
-        name: req.user.username,
+        username: req.user.username,
         score: existingScore.score,          // best score only
         oldScores: existingScore.oldScores,  // all attempts
         turns: existingScore.turns,
@@ -62,7 +60,7 @@ export const addMemoryScore = async (req, res) => {
 
     // 🆕 If no score exists, create new
     const newScore = new MemoryScore({
-      name: req.user.username,
+      username: req.user.username,
       gameName: "MemoryGame",
       turns,
       score: finalScore,
@@ -74,7 +72,7 @@ export const addMemoryScore = async (req, res) => {
 
     return res.json({
       message: "Score saved successfully",
-      name: req.user.username,
+      username: req.user.username,
       score: newScore.score,
       oldScores: newScore.oldScores,
       turns: newScore.turns,
@@ -85,4 +83,9 @@ export const addMemoryScore = async (req, res) => {
     console.error("Error saving score:", err);
     res.status(500).json({ error: "Server error while saving score" });
   }
+};
+
+module.exports = {
+  getMemoryScores,
+  addMemoryScore,
 };

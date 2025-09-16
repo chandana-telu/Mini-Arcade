@@ -30,7 +30,7 @@ app.use("/api/leaderboard", leaderboardRoutes);
 
 
 app.get("/", (req, res) => {
-  res.send("Mini Arcade Backend (with Number Guessing) is running!");
+  res.send("Mini Arcade Backend is running!");
 });
 
 

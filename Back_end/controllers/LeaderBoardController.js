@@ -1,8 +1,8 @@
 // controllers/leaderboardController.js
 const TetrisScore = require("../model/tetrisScore");
-const MemoryScore = require("../model/memoryScore");
-const NumberGuessScore = require("../model/numberGuessScore"); 
-const Snake = require("./model/SnakkeScore")
+const MemoryScore = require("../model/MemoryScore")
+const NumberGuessScore = require("../model/numGuessScore"); 
+const Snake = require("../model/SnakeScore")
 
 const scoreModels = {
   tetris: TetrisScore,

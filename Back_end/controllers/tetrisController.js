@@ -9,7 +9,7 @@ exports.saveScore = async (req, res) => {
     console.log("Received score:", score, "from user:", username);
 
     // Find if user already has a high score entry
-    let existingScore = await TetrisScore.findOne({ user: username });
+    let existingScore = await TetrisScore.findOne({ username: username });
 
     if (existingScore) {
       // If current score is greater, update it
@@ -26,7 +26,7 @@ exports.saveScore = async (req, res) => {
 
     // If no existing record, create a new one
     const newScore = new TetrisScore({
-      user: username, // storing username as string
+      username: username, // storing username as string
       score
     });
 
