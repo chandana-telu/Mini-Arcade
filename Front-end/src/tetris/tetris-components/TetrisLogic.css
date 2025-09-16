@@ -1,4 +1,4 @@
-.TetrisLogic {
+/* .TetrisLogic {
   position: relative;
   min-height: 100vh;
   background-color: #0d0d2b;
@@ -40,4 +40,4 @@
 .pause-button:hover, .quit-button:hover {
   background: linear-gradient(45deg, #1e90ff, #00aaff);
   transform: scale(1.05);
-}
+} */

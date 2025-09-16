@@ -2,12 +2,6 @@ import React, { useEffect } from "react";
 import { useNavigate } from "react-router-dom";
 import { motion, useAnimation } from "framer-motion";
 import Logo from "../assets/logo.png";
-import MemoryThumb from "../assets/memory-thumbnail.png";
-import TicTacToe from "../assets/tictactoe-thumbnail.png";
-import RPS from "../assets/RockPaperSciThumb.png";
-import Guess from "../assets/number-thumbnail.png";
-import Tetris from "../assets/tetris-thumbnail.png";
-import Snake from "../assets/Snake-thumbnail.png";
 
 const LandingPage = () => {
   const navigate = useNavigate();
@@ -51,6 +45,7 @@ const LandingPage = () => {
       <div className="absolute inset-0 bg-[radial-gradient(circle_at_center,rgba(8,102,255,0.2),transparent_70%)] z-0"></div>
       <div className="absolute inset-0 bg-grid opacity-20"></div>
       <div className="absolute inset-0 bg-gradient-to-r from-[#230933] via-[#430068] to-[#0866ff] animate-gradient mix-blend-overlay z-0"></div>
+
       <nav className="relative z-10 flex items-center justify-between px-8 py-4 backdrop-blur-lg bg-white/10 border border-white/20 rounded-2xl shadow-lg mb-10">
         <div
           className="flex items-center space-x-3 cursor-pointer"
@@ -66,7 +61,7 @@ const LandingPage = () => {
           </h1>
         </div>
 
-        <div className="hidden md:flex space-x-8 text-lg font-semibold">
+        {/* <div className="hidden md:flex space-x-8 text-lg font-semibold">
           {["Home", "Games"].map((link, idx) => (
             <button
               key={idx}
@@ -76,9 +71,8 @@ const LandingPage = () => {
               {link}
             </button>
           ))}
-        </div>
+        </div> */}
       </nav>
-
 
       <header className="relative z-10 text-center px-4 sm:px-8 py-20">
         <h2 className="text-4xl sm:text-5xl md:text-6xl font-extrabold text-transparent bg-clip-text bg-gradient-to-r from-[#0866ff] via-[#00d4ff] to-[#430068] drop-shadow-lg flex justify-center flex-wrap">
@@ -114,40 +108,6 @@ const LandingPage = () => {
           Create Account
         </button>
       </div>
-
-      <section className="relative z-10 px-4 sm:px-8 py-10">
-        <h3 className="text-3xl sm:text-4xl font-bold text-center mb-10 text-[#00d4ff]">
-          FEATURED GAMES
-        </h3>
-        <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-3 gap-8">
-          {[
-            { img: MemoryThumb, title: "Memory Game", desc: "Train your brain, match the pair!" },
-            { img: TicTacToe, title: "Tic-Tac-Toe", desc: "Outsmart, outplay, win the grid." },
-            { img: RPS, title: "Rock Paper Scissors", desc: "Outsmart the computer and win!" },
-            { img: Guess, title: "Guess The Number", desc: "Think fast – can you guess it?" },
-            { img: Tetris, title: "Tetris", desc: "Stack the blocks, clear the lines!" },
-            { img: Snake, title: "Snake", desc: "Grow longer, dodge smarter." },
-          ].map((game, idx) => (
-            <motion.div
-              key={idx}
-              onClick={goToLogin}
-              className="bg-white/10 backdrop-blur-lg border border-white/20 rounded-2xl shadow-md overflow-hidden cursor-pointer hover:shadow-[0_0_20px_#00d4ff] transition"
-              whileHover={{ scale: 1.05, rotate: 1 }}
-              transition={{ type: "spring", stiffness: 200 }}
-            >
-              <img
-                src={game.img}
-                alt={game.title}
-                className="w-full h-56 sm:h-64 md:h-72 lg:h-80 object-cover"
-              />
-              <div className="p-4">
-                <h4 className="text-xl font-bold text-[#00d4ff]">{game.title}</h4>
-                <p className="text-white/70 text-sm">{game.desc}</p>
-              </div>
-            </motion.div>
-          ))}
-        </div>
-      </section>
 
       <style>
         {`

@@ -8,6 +8,7 @@ const tetrisRoutes = require("./routes/tetrisRoutes");
 const numGuessRoutes = require("./routes/numGuessRoutes");
 const memoryRoutes = require("./routes/memoryRoutes");
 const snakeRoutes = require("./routes/snakeRoutes")
+const leaderboardRoutes = require("./routes/LeaderBoardRoutes");
 
 
 dotenv.config();
@@ -20,12 +21,12 @@ app.use(cors({
   credentials: true
 }));
 app.use(express.json());
-
 app.use("/api/auth", authRoutes);
 app.use("/api/tetris", tetrisRoutes);
 app.use("/api/highscores", numGuessRoutes);
 app.use("/api/memory", memoryRoutes);
 app.use("/api/snake", snakeRoutes);
+app.use("/api/leaderboard", leaderboardRoutes);
 
 
 app.get("/", (req, res) => {

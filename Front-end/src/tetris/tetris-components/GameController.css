@@ -1,4 +1,4 @@
-.GameControllerWrapper {
+/* .GameControllerWrapper {
   position: relative;
   text-align: center;
 }
@@ -6,7 +6,7 @@
 .GameController {
   position: absolute;
   top: -100em; /* Keep it out of view */
-}
+/* }
 
 .GameControllerButtons {
   display: flex;
@@ -28,4 +28,4 @@
 
 .pause-button:hover, .quit-button:hover {
   background-color: #555;
-}
+}  */

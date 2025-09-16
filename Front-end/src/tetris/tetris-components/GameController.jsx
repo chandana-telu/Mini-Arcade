@@ -1,8 +1,5 @@
-import "./GameController.css";
-
 import { Action, actionForKey, actionIsDrop } from "../utils/Input";
 import { playerController } from "../utils/PlayerController";
-
 import { useDropTime } from "../hooks/useDropTime";
 import { useInterval } from "../hooks/useInterval";
 
@@ -71,22 +68,28 @@ const GameController = ({
     if (saveScore) {
       saveScore(gameStats.points);
     }
-};
+  };
 
   return (
-    <div className="GameControllerWrapper">
+    <div className="relative text-center">
       <input
-        className="GameController"
+        className="absolute -top-[100em]" // Keep it out of view
         type="text"
         onKeyDown={onKeyDown}
         onKeyUp={onKeyUp}
         autoFocus
       />
-      <div className="GameControllerButtons">
-        <button onClick={handlePause} className="pause-button">
+      <div className="flex justify-center gap-2.5 mt-5">
+        <button 
+          onClick={handlePause} 
+          className="px-5 py-2.5 text-base border-none rounded-lg bg-gray-800 text-white cursor-pointer transition-colors duration-300 ease-in-out hover:bg-gray-600"
+        >
           {dropTime ? "Pause" : "Resume"}
         </button>
-        <button onClick={handleQuit} className="quit-button">
+        <button 
+          onClick={handleQuit} 
+          className="px-5 py-2.5 text-base border-none rounded-lg bg-gray-800 text-white cursor-pointer transition-colors duration-300 ease-in-out hover:bg-gray-600"
+        >
           Quit
         </button>
       </div>

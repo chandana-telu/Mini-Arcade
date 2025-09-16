@@ -21,6 +21,7 @@ import MemoryDesc from "./Pages/MemoryDesc";
 import NumberGuessDesc from "./Pages/NumberGuessDesc";
 import SnakeDesc from "./Pages/SnakeDesc";
 import RPSDesc from "./Pages/RPSDesc";
+import LeaderBoard from "./Pages/LeaderBoard";
 
 export default function App() {
   const userData = {
@@ -45,6 +46,7 @@ export default function App() {
         <Route path="/Login" element={<Login />} />
         <Route path="/Register" element={<Register />} />
         <Route path="/Main" element={<MainPage />} />
+        <Route path="/LeaderBoard" element={<LeaderBoard />} />
         
         {/* Actual game play routes */}
         <Route path="/MemoryGame" element={<MemoryGame />} />

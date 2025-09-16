@@ -1,5 +1,3 @@
-import "./Board.css";
-
 import BoardCell from "./BoardCell";
 
 const Board = ({ board }) => {
@@ -9,7 +7,10 @@ const Board = ({ board }) => {
   };
 
   return (
-    <div className="Board" style={boardStyles}>
+    <div 
+      className="mx-auto my-8 grid w-[25vw] h-[80vh] bg-black border-8 border-black rounded-lg shadow-xl"
+      style={boardStyles}
+    >
       {board.rows.map((row, y) =>
         row.map((cell, x) => (
           <BoardCell key={x * board.size.columns + x} cell={cell} />

@@ -83,9 +83,9 @@ export default function MainPage() {
           <h1 className="text-2xl sm:text-3xl font-extrabold tracking-wide">ARCADE PLANET</h1>
         </div>
         <ul className="hidden md:flex space-x-8 text-lg font-semibold">
-          <li><Link to="/Main" className="text-white/80 hover:text-[#00d4ff] transition">Home</Link></li>
           <li><Link to="/Games" className="text-white/80 hover:text-[#00d4ff] transition">Games</Link></li>
-          <li><Link to="/UserProfile" className="text-white/80 hover:text-[#00d4ff] transition">Profile</Link></li>
+          <li><Link to="/LeaderBoard" className="text-white/80 hover:text-[#00d4ff] transition">LeaderBoard</Link></li>
+          <li><Link to="/UserProfile" className="text-white/80 hover:text-[#00d4ff] transition">Dashboard</Link></li>
           <li>
             <button
               onClick={handleLogout}

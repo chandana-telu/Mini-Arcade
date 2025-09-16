@@ -1,5 +1,3 @@
-import "./TetrisLogic.css";
-
 import Board from "./Board";
 import GameController from "./GameController";
 import GameStats from "./GameStats";
@@ -86,7 +84,13 @@ const TetrisLogic = ({ rows, columns, setGameOver }) => {
   };
 
   return (
-    <div className="TetrisLogic">
+    <div className="relative min-h-screen bg-[#0d0d2b] overflow-hidden">
+      {/* Grid background overlay */}
+      <div 
+        className="absolute inset-0 bg-[length:40px_40px] bg-[linear-gradient(#1f1f4f_1px,transparent_1px),linear-gradient(90deg,#1f1f4f_1px,transparent_1px)] opacity-20 pointer-events-none" 
+        aria-hidden="true"
+      />
+      
       <Board board={board} />
       <GameStats gameStats={gameStats} />
       <Previews tetrominoes={player.tetrominoes} />

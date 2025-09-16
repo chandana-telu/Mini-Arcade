@@ -15,10 +15,25 @@ export default function Register() {
     setFormData({ ...formData, [e.target.name]: e.target.value });
   };
 
+  // ✅ Password validation function
+  const validatePassword = (password) => {
+    const regex = /^(?=[A-Z])(?=.*\d)(?=.*[!@#$%^&*(),.?":{}|<>]).{8,}$/;
+    return regex.test(password);
+  };
+
   const handleSubmit = async (e) => {
     e.preventDefault();
     setMessage("");
     setIsError(false);
+
+    // Check password before sending request
+    if (!validatePassword(formData.password)) {
+      setMessage(
+        "Password must start with a capital letter, include at least one number and one symbol."
+      );
+      setIsError(true);
+      return;
+    }
 
     try {
       const res = await axios.post("http://localhost:5000/api/auth/register", {
@@ -50,7 +65,7 @@ export default function Register() {
       <div className="absolute inset-0 bg-gradient-to-r from-[#230933] via-[#430068] to-[#0866ff] animate-gradient mix-blend-overlay z-0"></div>
       <div className="relative z-10 w-full max-w-md px-8 py-10 rounded-3xl shadow-2xl bg-white/10 backdrop-blur-lg border border-white/20 hover:border-[#00d4ff]/60 transition duration-500">
         <h1 className="text-3xl font-bold text-white text-center mb-8 tracking-wide drop-shadow-lg">
-          📝 Mini Arcade Register
+          Join the Arcade
         </h1>
 
         <form onSubmit={handleSubmit} className="space-y-7">
@@ -130,7 +145,6 @@ export default function Register() {
         </p>
       </div>
 
-  
       <style>
         {`
           @keyframes gradientShift {
