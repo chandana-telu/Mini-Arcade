@@ -15,7 +15,7 @@ export default function Register() {
     setFormData({ ...formData, [e.target.name]: e.target.value });
   };
 
-  // ✅ Password validation function
+  // Password validation function
   const validatePassword = (password) => {
     const regex = /^(?=[A-Z])(?=.*\d)(?=.*[!@#$%^&*(),.?":{}|<>]).{8,}$/;
     return regex.test(password);
@@ -48,9 +48,13 @@ export default function Register() {
       if (res.data.token) {
         localStorage.setItem("token", res.data.token);
         localStorage.setItem("username", res.data.username);
+        
+        // Redirect to home page instead of login
+        setTimeout(() => navigate("/Main"), 1000);
+      } else {
+        setMessage("Registration successful but no token received");
+        setIsError(true);
       }
-
-      setTimeout(() => navigate("/Login"), 1000);
     } catch (err) {
       const errorMsg = err.response?.data?.message || "Error registering";
       setMessage(errorMsg);

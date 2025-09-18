@@ -26,13 +26,24 @@ exports.register = async (req, res) => {
     const user = new User({ username, email, password: hashedPassword });
     await user.save();
 
-    // 5️⃣ Respond with success
-    res.status(201).json({ message: "User registered successfully", username: user.username });
+    // 5️⃣ Generate JWT token (NEW CODE)
+    const token = jwt.sign(
+      { id: user._id, username: user.username },
+      SECRET_KEY,
+      { expiresIn: "1h" }
+    );
+
+    // 6️⃣ Respond with success AND token (UPDATED)
+    res.status(201).json({ 
+      message: "User registered successfully", 
+      token, 
+      username: user.username 
+    });
 
   } catch (err) {
     console.error(err);
 
-    // 6️⃣ Handle unexpected duplicate key errors
+    // 7️⃣ Handle unexpected duplicate key errors
     if (err.code === 11000) {
       const field = Object.keys(err.keyValue)[0];
       return res.status(400).json({ message: `${field} already exists` });

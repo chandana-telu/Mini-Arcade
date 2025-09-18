@@ -19,6 +19,12 @@ const games = [
 export default function Game() {
   const navigate = useNavigate();
 
+  // Logout function
+  const handleLogout = () => {
+    localStorage.removeItem("token"); // remove JWT or auth token
+    navigate("/login"); // redirect to login page
+  };
+
   return (
     <div className="min-h-screen bg-[#0f0f0f] text-white font-sans">
       {/* Top Navigation */}
@@ -26,8 +32,14 @@ export default function Game() {
         <h1 className="text-2xl font-bold text-[#00d4ff]">Arcade Planet</h1>
         <nav className="flex gap-6 text-white/80 font-medium">
           <button onClick={() => navigate("/Main")}>Home</button>
-          {/* <button onClick={() => navigate("/games")}>Games</button> */}
-          <button onClick={() => navigate("/UserProfile")}>Profile</button>
+          <button onClick={() => navigate("/LeaderBoard")}>LeaderBoard</button>
+          <button onClick={() => navigate("/UserProfile")}>DashBoard</button>
+          <button
+            onClick={handleLogout}
+            className="text-white/80 hover:text-[#00d4ff] transition font-semibold"
+          >
+            Log Out
+          </button>
         </nav>
       </header>
 
@@ -56,6 +68,8 @@ export default function Game() {
           </div>
         ))}
       </section>
+
+      
     </div>
   );
 }
