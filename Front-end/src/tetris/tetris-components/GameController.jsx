@@ -9,7 +9,7 @@ const GameController = ({
   player,
   setGameOver,
   setPlayer,
-  saveScore   // Save score when quitting
+  saveScore // Save score when quitting or on automatic game over
 }) => {
   const [dropTime, pauseDropTime, resumeDropTime] = useDropTime({
     gameStats
@@ -45,12 +45,24 @@ const GameController = ({
   };
 
   const handleInput = ({ action }) => {
+    // Wrap setGameOver so we can react to automatic game over and save score
+    const wrappedSetGameOver = (isGameOver) => {
+      if (isGameOver) {
+        console.log("GameController detected automatic game over. Saving score:", gameStats.points);
+        if (saveScore) {
+          saveScore(gameStats.points);
+        }
+      }
+      // forward the call to the real setGameOver prop
+      setGameOver(isGameOver);
+    };
+
     playerController({
       action,
       board,
       player,
       setPlayer,
-      setGameOver
+      setGameOver: wrappedSetGameOver
     });
   };
 

@@ -6,7 +6,7 @@ const games = ["tetris", "memory", "numberguess", "snake"];
 const gameLabels = {
   tetris: "Tetris",
   memory: "Memory Game",
-  numberguess: "Number Guess",
+  numberguess: "Guess the Number",
   snake: "Snake"
 };
 
@@ -45,8 +45,8 @@ const LeaderBoard = () => {
 
   return (
     <div className="min-h-screen bg-gradient-to-br from-black to-gray-900 text-white font-sans flex flex-col items-center p-6">
-      <h1 className="text-4xl sm:text-5xl font-extrabold text-transparent bg-clip-text bg-gradient-to-r from-blue-500 via-teal-400 to-purple-600 mb-8 text-center mt-6">
-        Game Leaderboards
+      <h1 className="text-4xl sm:text-5xl font-extrabold text-transparent bg-clip-text bg-gradient-to-r from-blue-500 to-teal-400 mb-8 text-center mt-6">
+        Leaderboards
       </h1>
 
       {/* Game Tabs */}
@@ -124,7 +124,7 @@ const LeaderBoard = () => {
                         </div>
                       </td>
                       <td className="py-4 px-4 text-right">
-                        <span className="font-bold text-lg bg-gradient-to-r from-blue-400 to-teal-300 text-transparent bg-clip-text">
+                        <span className="font-bold text-lg bg-gradient-to-r from-blue-400 to-indigo-500 text-transparent bg-clip-text">
                           {score.score?.toLocaleString() || '0'}
                         </span>
                       </td>
