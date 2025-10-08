@@ -9,6 +9,7 @@ const numGuessRoutes = require("./routes/numGuessRoutes");
 const memoryRoutes = require("./routes/memoryRoutes");
 const snakeRoutes = require("./routes/snakeRoutes")
 const leaderboardRoutes = require("./routes/LeaderBoardRoutes");
+const userProfileRoutes = require("./routes/userProfileRoutes");
 
 
 dotenv.config();
@@ -27,6 +28,7 @@ app.use("/api/highscores", numGuessRoutes);
 app.use("/api/memory", memoryRoutes);
 app.use("/api/snake", snakeRoutes);
 app.use("/api/leaderboard", leaderboardRoutes);
+app.use("/api/user", userProfileRoutes);
 
 
 app.get("/", (req, res) => {

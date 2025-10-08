@@ -64,6 +64,7 @@ export default function App() {
         <Route path="/game/guess-the-number" element={<NumberGuessDesc />} />
         <Route path="/game/snake" element={<SnakeDesc />} />
         <Route path="/game/rock-paper-scissors" element={<RPSDesc />} />
+        <Route path="/UserProfile" element={<UserProfile />} />
 
         {/* User profile */}
         <Route path="/UserProfile" element={<UserProfile user={userData} />} />
